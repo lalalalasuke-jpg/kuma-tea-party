@@ -7,9 +7,11 @@ extends Control
 
 signal cleared
 
-const TW := 96.0      # 牌の幅
-const TH := 118.0     # 牌の高さ
-const DEPTH := Vector2(-10, -13)  # 1段上がるごとのずれ（立体っぽく）
+const TW := 72.0      # 牌の幅（横9マスで画面に入る）
+const TH := 88.0      # 牌の高さ（縦7マス）
+const DEPTH := Vector2(-8, -10)  # 1段上がるごとのずれ（立体っぽく）
+const ICON_SCALE := 0.74  # 絵柄の大きさ（96x118 の牌で描いた絵を縮める）
+const LAYOUTS := "res://story/layouts.txt"
 
 # 絵柄: [名前, 地の色]（絵はコードで描く）
 const KINDS := [
@@ -29,6 +31,50 @@ static func layout_basic() -> Array:
 	for c in 2:
 		cells.append([2, c + 2, 2])
 	return cells
+
+
+# story/layouts.txt から並べ方を読む → {名前: [[段, 列, 行], ...]}
+static func load_layouts() -> Dictionary:
+	var out := {}
+	var f := FileAccess.open(LAYOUTS, FileAccess.READ)
+	var name := ""
+	var layer := 0
+	var row := 0
+	while not f.eof_reached():
+		var s := f.get_line().strip_edges()
+		if s.begins_with("#") and not s.contains("."):
+			if s.replace("#", "") != "":
+				continue  # コメント
+		if s == "" or (s.begins_with("# ") or s.begins_with("#　")):
+			continue
+		if s.begins_with("["):
+			name = s.trim_prefix("[").trim_suffix("]")
+			out[name] = []
+			layer = 0
+			row = 0
+		elif s == "---":
+			layer += 1
+			row = 0
+		elif name != "":
+			for c in s.length():
+				if s[c] == "#":
+					out[name].append([layer, c, row])
+			row += 1
+	return out
+
+
+static func layout(name: String) -> Array:
+	return load_layouts().get(name, layout_basic())
+
+
+# 並べた形が画面の真ん中に来るように、左上の位置を決める
+func center_in(area: Vector2) -> void:
+	var mc := 0
+	var mr := 0
+	for t in tiles:
+		mc = maxi(mc, t.c + 1)
+		mr = maxi(mr, t.r + 1)
+	origin = Vector2((area.x - mc * TW) / 2.0 + 6, (area.y - mr * TH) / 2.0 + 10)
 
 var tiles: Array = []     # {l, c, r, kind, alive, node}
 var picked := -1
@@ -290,7 +336,9 @@ func draw_tile(rc: Rect2, t: Dictionary, i: int, a: float) -> void:
 		border = Color("2a9d8f", a)
 		w = 5.0
 	draw_rect(rc, border, false, w)
-	draw_icon(KINDS[t.kind][0], rc.get_center(), a * (1.0 if free else 0.7))
+	draw_set_transform(rc.get_center(), 0.0, Vector2(ICON_SCALE, ICON_SCALE))
+	draw_icon(KINDS[t.kind][0], Vector2.ZERO, a * (1.0 if free else 0.7))
+	draw_set_transform(Vector2.ZERO)
 
 
 func draw_icon(kind: String, p: Vector2, a: float) -> void:

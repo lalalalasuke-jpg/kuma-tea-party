@@ -5,13 +5,20 @@ extends SceneTree
 
 
 func _initialize() -> void:
-	var total := 300
+	var layouts := Puzzle.load_layouts()
+	for name in layouts:
+		run(name, layouts[name])
+	quit()
+
+
+func run(name: String, cells: Array) -> void:
+	var total := 200
 	var clean := 0
 	var shuffles := 0
 	var fails := 0
 	for s in total:
 		var p := Puzzle.new()
-		p.setup(Puzzle.layout_basic(), s)
+		p.setup(cells, s)
 		var used := 0
 		var guard := 0
 		while p.left() > 0 and guard < 200:
@@ -29,6 +36,4 @@ func _initialize() -> void:
 			clean += 1
 		shuffles += used
 		p.free()
-	print("配り方 %d 通り: まぜずに完走 %d / まぜた回数の合計 %d / 解けなかった %d" % [total, clean, shuffles, fails])
-	print("牌の数 %d 枚" % Puzzle.layout_basic().size())
-	quit()
+	print("%-9s %2d枚  配り方%d通り: まぜずに完走 %d / まぜた回数 %d / 解けなかった %d" % [name, cells.size(), total, clean, shuffles, fails])
