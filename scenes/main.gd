@@ -11,7 +11,9 @@ const BG_H := 540
 
 # エンディング: [名前, タイトル, ひとこと]
 const ENDINGS := [
-	["proto", "試作おしまい", "パズル1面とお話がつながった"],
+	["party", "ささやかなお茶会", "みんなが集まって、10周年をお祝いした"],
+	["party_good", "にぎやかなお茶会", "ごほうびがお茶会を少しだけ豪華にした"],
+	["party_best", "最高のお茶会", "5つのごほうびが全部そろった、10年でいちばんの日"],
 ]
 const EPILOGUE := ["epilogue", "後日談", "いつものお店に、新しい「いつもの」が増えた"]
 const PLACE := {"home": "ららすけの家", "outside": "カードショップ", "oripa": "カードショップ",
@@ -109,6 +111,8 @@ func check(cond: String) -> bool:
 				ok = ok and int(flags.get(a.substr(1), 0)) == 0
 			elif a.contains(">="):
 				ok = ok and int(flags.get(a.get_slice(">=", 0), 0)) >= int(a.get_slice(">=", 1))
+			elif a.contains("="):  # first=usagi（@let で覚えた言葉とくらべる）
+				ok = ok and str(words.get(a.get_slice("=", 0), "")) == a.get_slice("=", 1)
 			else:
 				ok = ok and int(flags.get(a, 0)) != 0
 		if ok:

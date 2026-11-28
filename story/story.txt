@@ -1,33 +1,345 @@
-# くま紳士のお茶会パズル（仮） — 台本（試作）
+# くま紳士のお茶会パズル（仮） — 台本（下書き 2026-11-28）
 #
-# 書き方は くま紳士と迷子の手紙 と同じ。増えた命令:
-#   @puzzle 名前   牌そろえパズルを1面はさむ（ぜんぶそろえると次の行へ進む）
+# 書き方は「くま紳士と迷子の手紙」と同じ。増えた命令:
+#   @puzzle 並べ方 絵柄   牌そろえパズルを1面はさむ（並べ方は story/layouts.txt、絵柄は letter/friends/drink/sweets/deco）
+#                         目標タイムより早く解けたら fast_<絵柄> の旗が立つ（例: fast_letter）※しくみはこれから
+#   @let 名前 値          言葉を覚える（$名前 で使う。2面の形 = 最初に招待状を渡した人）
+#
+# 流れ: 導入 → 1 招待状 → 2 招待状を配る（最初の1人だけパズル、ほかは寄り道）→ 3 飲み物 → 4 お茶菓子
+#       → 5 飾りつけ（当日）→ お茶会（渡した人のひとこと・早く解けた面のごほうび）→ エンディング
 
+# ================================================================ 導入
 *start
+@bg outside
+@ch kuma
+お休みの昼下がり。くま紳士ららすけは、いつものカードショップへ向かっていた。
+ららすけ「……その前に、少しひと息。紅茶を一杯いただいてからにしますかな」
 @bg cafe
 @ch kuma
-いつもの喫茶店。今日はなんだか、お店の奥がにぎやかだ。
-@ch hitsuji kuma_pokan
-マスター「おや、ららすけさん。ちょうどいいところに」
-マスター「明日のお茶会の準備をしていたら、お菓子の箱をひっくり返してしまいましてね」
-ららすけ「なんと……それは大変でございますな」
-マスター「同じお菓子どうしで、2つずつ組にしてもらえませんか」
-- おまかせください -> help
-- 紅茶を一杯いただいてから -> tea
+カラン、とドアのベルが鳴る。この前の手紙の一件から、すっかり行きつけになった喫茶店だ。
+@ch hitsuji kuma
+マスター「……はぁ」
+ららすけ「（おや。マスターが、ため息を……）」
+- 「どうかなさいましたか」と声をかける -> ask
+- まずはいつもの紅茶を注文する -> order
 
-*tea
+*order
 @ch hitsuji kuma_koucha
-ららすけ「……ふう。紳士たるもの、まずは一服」
-マスター「ふふ、どうぞごゆっくり」
-@goto help
+マスター「あ、いらっしゃい。いつもの紅茶だね。……はい、どうぞ」
+ららすけ「……ふむ。今日も良い香りですな」
+マスター「……はぁ」
+ららすけ「（やはり、ため息を……）」
+@goto ask
 
-*help
+*ask
+@ch hitsuji kuma_pokan
+ららすけ「マスター、なにかお困りごとでも？」
+マスター「ああ、ごめんね。聞こえちゃったか」
+マスター「実はね、このお店、もうすぐ開店して10年になるんだ」
+ららすけ「それはおめでとうございます！」
+マスター「ありがとう。それで、いつも来てくれるみんなを呼んで、お茶会を開こうと思ってね」
+マスター「でも、招待状を書いて、配って、飲み物とお茶菓子をそろえて、飾りつけもして……」
+マスター「ひとりでやるには、ちょっと多すぎてね。……はぁ」
+- 「わたくしでよければ、お手伝いいたしますぞ」 -> help_yes
+- 「カードショップの帰りでもよろしければ」 -> help_later
+
+*help_later
+@ch hitsuji kuma_yareyare
+ららすけ「カードショップの帰りでもよろしければ、お手伝いを……」
+マスター「…………はぁ」
+ららすけ「……いえ、今すぐお手伝いいたしましょう。紳士たるもの、困っている方を後回しにはできませんな」
+@goto help_yes
+
+*help_yes
+@ch hitsuji kuma_unazuki
+マスター「本当かい？　助かるよ、ららすけさん」
+マスター「じゃあ、準備することを書き出してみるね」
+準備リスト：招待状を書く／招待状を配る／飲み物をそろえる／お茶菓子をそろえる／飾りつけ
+ららすけ「では、ひとつずつ片づけてまいりましょう」
+
+# ================================================================ 1 招待状
+*letter
 @ch hitsuji kuma_udegumi
-ららすけ「では、取りかかりますぞ」
-@puzzle cake sweets
+マスター「まずは招待状。便せんと封筒と切手は、そこの引き出しに入ってるんだけど……」
+マスター「さっき、ひっくり返しちゃってね。ごちゃごちゃなんだ」
+ららすけ「ふむ。同じものどうしで組にしながら、片づけてまいりましょう」
+@puzzle envelope letter
+@if fast_letter -> letter_fast
 @ch hitsuji kuma_kandou
-ららすけ「……ぜんぶ、そろいました！」
-マスター「ありがとうございます。これで明日のお茶会に間に合います」
-マスター「お礼に、明日のお茶会にご招待しますよ」
-ららすけ「それは楽しみでございますな」
-@end proto
+ららすけ「……できました。招待状が4通でございます」
+@goto letter_done
+
+*letter_fast
+@ch hitsuji kuma_kandou
+ららすけ「……できました。封ろうも押して、なかなかの出来ばえでございますな」
+マスター「わあ、きれいな招待状だね。これはもらった人、うれしいだろうなあ」
+
+*letter_done
+マスター「あて先は、カードショップのうさぎさん、たぬきくん、きつねさん。それから、常連のふくろうさん」
+マスター「わたしは飲み物の準備を始めるから、届けるのをお願いしてもいいかな」
+マスター「全部じゃなくても大丈夫。残った分は、あとでわたしが届けておくからね」
+
+# ================================================================ 2 招待状を配る
+*deliver
+@bg outside
+@ch kuma
+ららすけ「さて、どなたに届けましょうか」
+- うさぎさん（カードショップ）に届ける -> d_usagi ? !gave_usagi
+- たぬきくん（カードショップ）に届ける -> d_tanuki ? !gave_tanuki
+- きつねさん（カードショップ）に届ける -> d_kitsune ? !gave_kitsune
+- ふくろうさん（公園）に届ける -> d_fukurou ? !gave_fukurou
+- 喫茶店にもどる -> deliver_end ? gave_any
+
+# ---- うさぎ
+*d_usagi
+@bg shop
+@ch usagi kuma
+うさぎ「いらっしゃいませ、ららすけさん！」
+ららすけ「こんにちは。今日は、喫茶店からのお届けものでございます」
+@if gave_any -> d_usagi2
+@let first usagi
+@ch usagi_setsumei kuma_pokan
+うさぎ「わあ、ありがとうございます！　……あっ、ごめんなさい、いま手が離せなくて」
+うさぎ「新しく入ったカードの仕分けが、ぜんぜん終わらないんです」
+ららすけ「では、わたくしもお手伝いいたしましょう。そのあとで、ゆっくりお渡しいたします」
+@puzzle $first friends
+@ch usagi_tefuri kuma
+うさぎ「助かりましたー！　ららすけさん、仕分けの才能ありますね！」
+*d_usagi2
+@ch usagi_tefuri kuma
+うさぎ「お茶会の招待状……！　マスターのお店、10周年なんですね」
+うさぎ「行きます行きます！　お店のみんなにも自慢しちゃおうっと」
+@set gave_usagi
+@set gave_any
+@goto deliver
+
+# ---- たぬき
+*d_tanuki
+@bg shop
+@ch tanuki kuma
+たぬき「あっ、くまさん！　こんにちはー」
+ららすけ「こんにちは。今日は、喫茶店からのお届けものでございます」
+@if gave_any -> d_tanuki2
+@let first tanuki
+@ch tanuki_nori kuma_pokan
+たぬき「わあ、なになに？　……あ、ちょっと待って！　いまおじいちゃんのカードを箱にしまってたら、ばらばらになっちゃって」
+ららすけ「ふむ、大事なコレクションですな。いっしょに並べ直しましょう」
+@puzzle $first friends
+@ch tanuki kuma
+たぬき「すごい、ぴったり元通り！　おじいちゃんにほめられちゃうよ」
+*d_tanuki2
+@ch tanuki kuma
+たぬき「お茶会！？　ケーキとか出る？　出る？」
+ららすけ「マスターのことですから、きっと」
+たぬき「やったー！　おじいちゃんも連れていっていいかなあ」
+@set gave_tanuki
+@set gave_any
+@goto deliver
+
+# ---- きつね
+*d_kitsune
+@bg shop
+@ch kitsune kuma
+きつね「……おや、ららすけさん。今日は対戦ですか？」
+ららすけ「いえ、今日は喫茶店からのお届けものでございます」
+@if gave_any -> d_kitsune2
+@let first kitsune
+@ch kitsune_megane kuma_pokan
+きつね「ありがとうございます。……すみません、いまデッキを組み直していて、テーブルがこの通りで」
+ららすけ「ふむ。同じカードどうしをまとめれば、少しは見通しがよくなりましょう」
+@puzzle $first friends
+@ch kitsune kuma
+きつね「……なるほど。並べてみると、入れたいカードが見えてきました」
+*d_kitsune2
+@ch kitsune kuma
+きつね「お茶会、ですか。……そういう場は、少し緊張しますね」
+きつね「でも、マスターの10周年なら。カードの昔話でも、手みやげに持っていきますよ」
+@set gave_kitsune
+@set gave_any
+@goto deliver
+
+# ---- ふくろう
+*d_fukurou
+@bg park_bench
+@ch fukurou kuma
+ふくろう「……ほう。ららすけくんか。散歩かね」
+ららすけ「いえ、今日は喫茶店からのお届けものでございます」
+@if gave_any -> d_fukurou2
+@let first fukurou
+@ch fukurou kuma_pokan
+ふくろう「ありがとう。……すまんが、少し待っておくれ。昔の手紙を読み返していたら、風で散らばってしまってね」
+ららすけ「それは一大事。拾い集めて、そろえましょう」
+@puzzle $first friends
+@ch fukurou kuma
+ふくろう「助かったよ。……手紙というのは、何度読んでもいいものだね」
+*d_fukurou2
+@ch fukurou kuma
+ふくろう「お茶会か。あの店も、もう10年になるのだね」
+ふくろう「ポン吉のやつも誘って、行かせてもらうとしよう」
+@set gave_fukurou
+@set gave_any
+@goto deliver
+
+*deliver_end
+@bg cafe
+@ch hitsuji kuma
+マスター「おかえり、ららすけさん。届けてくれてありがとう」
+@if gave_usagi & gave_tanuki & gave_kitsune & gave_fukurou -> deliver_all
+マスター「残りの招待状は、あとでわたしが届けておくね」
+@goto drink
+*deliver_all
+マスター「全員に届けてくれたんだね。大変だったでしょう、ありがとう」
+
+# ================================================================ 3 飲み物
+*drink
+@ch hitsuji kuma_udegumi
+マスター「次は飲み物。お茶会だから、いろんな紅茶を用意したいんだけど」
+マスター「棚の茶葉と、ミルクやレモンが、どれがどれだか……」
+ららすけ「おまかせを。紅茶のことなら、紳士のたしなみでございます」
+@puzzle teapot drink
+@if fast_drink -> drink_fast
+@ch hitsuji kuma_koucha
+マスター「ありがとう。これでみんなに好きな飲み物を出せるよ」
+@goto drink_done
+*drink_fast
+@ch hitsuji kuma_koucha
+マスター「早い！　……あ、棚の奥から、とっておきの茶葉が出てきたよ。これもお茶会で開けようか」
+*drink_done
+マスター「そうそう、ふくろうさんにはブラックコーヒー。角砂糖は3つね」
+ららすけ「……それはもう、ブラックではないのでは」
+マスター「ふふ、昔からそうなんだ」
+
+# ================================================================ 4 お茶菓子
+*sweets
+@ch hitsuji kuma
+マスター「最後はお茶菓子。焼いておいたお菓子を、お皿に分けたいんだ」
+ららすけ「……どれもおいしそうで、つまみ食いの誘惑が」
+マスター「ひとつだけならいいよ」
+ららすけ「……紳士たるもの、本番まで我慢いたします」
+@puzzle cake sweets
+@if fast_sweets -> sweets_fast
+@ch hitsuji kuma_kandou
+マスター「ありがとう。お茶菓子もばっちりだね」
+@goto sweets_done
+*sweets_fast
+@ch hitsuji kuma_kandou
+マスター「こんなに早く！　……時間ができたから、10周年の大きなケーキも焼いちゃおうかな」
+ららすけ「なんと、それは楽しみでございますな」
+*sweets_done
+マスター「今日はここまで。お茶会は明日だよ。ららすけさん、本当にありがとう」
+
+# ================================================================ 5 飾りつけ（当日）
+*deco
+@bg cafe
+@ch hitsuji kuma
+次の日。お茶会の始まる少し前。
+マスター「おはよう、ららすけさん。最後の仕上げ、飾りつけをお願いできるかな」
+ららすけ「もちろんでございます。さあ、最後の大仕事ですぞ」
+@puzzle hitsuji deco
+@if fast_deco -> deco_fast
+@ch hitsuji kuma_kandou
+マスター「……うん、すてきなお店になった」
+@goto party
+*deco_fast
+@ch hitsuji kuma_kandou
+マスター「早かったね。……そうだ、残ったお花で、入り口にアーチを作ろうか」
+マスター「……うん、10年でいちばんすてきなお店になった」
+
+# ================================================================ お茶会
+*party
+@ch hitsuji kuma
+カラン、とドアのベルが鳴る。お客さんが、つぎつぎにやってきた。
+@if fast_letter -> party_dress
+@goto party_guests
+*party_dress
+みんな、招待状に合わせるように、ちょっぴりおめかしをしている。
+
+*party_guests
+# 招待状: 最初に届けた人（パズルを手伝った人）→ 届けた人 → マスターが届けた人、の順でひとことが変わる
+@ch usagi_tefuri kuma
+@if first=usagi -> p_usagi_first
+@if gave_usagi -> p_usagi
+うさぎ「マスター、10周年おめでとうございます！　招待状、マスターが届けてくれたんですよ」
+@goto p_tanuki0
+*p_usagi_first
+うさぎ「ららすけさん！　あのときの仕分け、あとで店長にすっごくほめられたんです」
+うさぎ「お礼に、お店のみんなで選んだお花です！」
+@goto p_tanuki0
+*p_usagi
+うさぎ「ららすけさん、招待状ありがとうございました！　お店のみんなにも自慢しちゃいました」
+
+*p_tanuki0
+@ch tanuki kuma
+@if first=tanuki -> p_tanuki_first
+@if gave_tanuki -> p_tanuki
+たぬき「マスター、おめでとう！　ケーキある？」
+@goto p_kitsune0
+*p_tanuki_first
+たぬき「くまさん！　並べ直したカード、おじいちゃんに見せたら泣いて喜んでたよ」
+ポン吉「いやあ、お恥ずかしい。孫が世話になったね」
+@goto p_kitsune0
+*p_tanuki
+たぬき「くまさん！　招待状、おじいちゃんにも見せたんだ。そしたら『わしも行く』って、ついてきちゃった」
+ポン吉「やあやあ。にぎやかなのはいいことだ」
+
+*p_kitsune0
+@ch kitsune kuma
+@if first=kitsune -> p_kitsune_first
+@if gave_kitsune -> p_kitsune
+きつね「10周年、おめでとうございます。……この店の紅茶には、何度も対戦の作戦を考えさせてもらいました」
+@goto p_fukurou0
+*p_kitsune_first
+きつね「ららすけさん。あのとき並べ直したデッキで、昨日の大会、勝ちましたよ」
+きつね「……今日の紅茶は、わたしにおごらせてください」
+@goto p_fukurou0
+*p_kitsune
+きつね「ららすけさん、招待状をありがとうございました。約束どおり、カードの昔話を持ってきましたよ」
+
+*p_fukurou0
+@ch fukurou kuma
+@if first=fukurou -> p_fukurou_first
+@if gave_fukurou -> p_fukurou
+ふくろう「10年か。早いものだね、マスター」
+@goto party_rewards
+*p_fukurou_first
+ふくろう「ららすけくん。あのとき拾ってくれた手紙の中に、ポン吉からの古い手紙もあってね」
+ふくろう「今日、本人に読み聞かせてやろうと思うのだよ。……ほっほ」
+@goto party_rewards
+*p_fukurou
+ふくろう「ららすけくん。手紙を届けてくれたのは、これで2度目だね」
+ふくろう「きみが届けてくれる手紙は、いい知らせばかりだ」
+*party_rewards
+@ch hitsuji kuma_koucha
+@if fast_drink -> pr_drink
+@goto pr_sweets0
+*pr_drink
+マスター「みなさん、今日はとっておきの紅茶を開けましたよ」
+*pr_sweets0
+@if fast_sweets -> pr_sweets
+@goto pr_deco0
+*pr_sweets
+マスター「それから……じゃーん。10周年のケーキです！」
+*pr_deco0
+@if fast_deco -> pr_deco
+@goto pr_friends0
+*pr_deco
+入り口の花のアーチを、お客さんたちがうれしそうにくぐっていく。
+*pr_friends0
+@if fast_friends -> pr_friends
+@goto party_end
+*pr_friends
+最初に招待状を届けた相手が、とびきりのお祝いを持ってきてくれた。
+
+*party_end
+@ch hitsuji kuma_kandou
+マスター「みんな、来てくれてありがとう。……それから、ららすけさん」
+マスター「ひとりだったら、きっと今日は迎えられなかった。本当にありがとう」
+ららすけ「いえいえ。紳士として、当然のことをしたまででございます」
+ららすけ「……それに、わたくしもこの店の紅茶がないと困りますからな」
+@if fast_letter & fast_friends & fast_drink & fast_sweets & fast_deco -> end_best
+@if fast_letter | fast_friends | fast_drink | fast_sweets | fast_deco -> end_good
+@end party
+*end_good
+@end party_good
+*end_best
+@end party_best
