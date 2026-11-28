@@ -13,11 +13,24 @@ const DEPTH := Vector2(-8, -10)  # 1段上がるごとのずれ（立体っぽ�
 const ICON_SCALE := 0.74  # 絵柄の大きさ（96x118 の牌で描いた絵を縮める）
 const LAYOUTS := "res://story/layouts.txt"
 
-# 絵柄: [名前, 地の色]（絵はコードで描く）
-const KINDS := [
-	["teacup", "f3d9c4"], ["cake", "f7cfd8"], ["cookie", "efe0b8"], ["macaron", "d6ecd9"],
-	["donut", "f9e3c0"], ["strawberry", "fbd5cf"], ["pudding", "fff0b3"], ["teapot", "d9e4f5"],
-]
+# 絵柄のセット（面ごと）: [名前, 地の色]（絵はコードで描く → draw_icon）
+const SETS := {
+	"letter": [["envelope", "f3e6cf"], ["stamp", "d9e4f5"], ["pen", "dde3ee"], ["ribbon", "f7cfd8"],
+		["seal", "f6d6c8"], ["paper", "eef0e2"], ["pencil", "fff0b3"], ["sticker", "e6dcf5"]],
+	"friends": [["usagi", "f7e1ea"], ["tanuki", "eadcc8"], ["kitsune", "fbe3c8"], ["fukurou", "e2dccd"],
+		["carrot", "fde2c4"], ["leaf", "d6ecd9"], ["card", "dfe6f7"], ["old_letter", "f3e6cf"]],
+	"drink": [["teacup", "f3d9c4"], ["teapot", "d9e4f5"], ["milk", "e3eef7"], ["lemon", "fbf3c4"],
+		["sugar", "efe6f2"], ["tin", "d6e6dc"], ["mint", "dcf0dc"], ["honey", "fbe6c0"]],
+	"sweets": [["teacup", "f3d9c4"], ["cake", "f7cfd8"], ["cookie", "efe0b8"], ["macaron", "d6ecd9"],
+		["donut", "f9e3c0"], ["strawberry", "fbd5cf"], ["pudding", "fff0b3"], ["teapot", "d9e4f5"]],
+	"deco": [["flower", "f7d9e4"], ["candle", "f6ecd8"], ["bunting", "e3eef7"], ["lamp", "fbecc4"],
+		["ribbon", "f7cfd8"], ["star", "e6dcf5"], ["heart", "fbd5cf"], ["teacup", "f3d9c4"]],
+}
+var kinds: Array = SETS["sweets"]
+
+
+func use_set(name: String) -> void:
+	kinds = SETS.get(name, SETS["sweets"])
 
 # 並べ方: [段, 列, 行] のリスト
 static func layout_basic() -> Array:
@@ -149,13 +162,13 @@ func deal(idx: Array) -> bool:
 		if not ok:
 			continue
 		var pairs := order.size() / 2
-		var kinds := []
+		var ks := []
 		for k in pairs:
-			kinds.append(k % KINDS.size())
-		kinds.shuffle()
+			ks.append(k % kinds.size())
+		ks.shuffle()
 		for k in pairs:
-			tiles[order[k * 2]].kind = kinds[k]
-			tiles[order[k * 2 + 1]].kind = kinds[k]
+			tiles[order[k * 2]].kind = ks[k]
+			tiles[order[k * 2 + 1]].kind = ks[k]
 		return true
 	return false
 
@@ -322,7 +335,7 @@ func draw_tile(rc: Rect2, t: Dictionary, i: int, a: float) -> void:
 	var lift: float = 6.0 + 5.0 * t.l  # 上の段ほど影を大きく（浮いて見えるように）
 	draw_rect(Rect2(rc.position + Vector2(lift, lift + 2), rc.size), Color(0, 0, 0, 0.22 * a))
 	draw_rect(Rect2(rc.position + Vector2(4, 5), rc.size), side)
-	var face := Color(KINDS[t.kind][1])
+	var face := Color(kinds[t.kind][1])
 	if not free:
 		face = face.darkened(0.22)
 	face.a = a
@@ -337,7 +350,7 @@ func draw_tile(rc: Rect2, t: Dictionary, i: int, a: float) -> void:
 		w = 5.0
 	draw_rect(rc, border, false, w)
 	draw_set_transform(rc.get_center(), 0.0, Vector2(ICON_SCALE, ICON_SCALE))
-	draw_icon(KINDS[t.kind][0], Vector2.ZERO, a * (1.0 if free else 0.7))
+	draw_icon(kinds[t.kind][0], Vector2.ZERO, a * (1.0 if free else 0.7))
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -369,7 +382,7 @@ func draw_icon(kind: String, p: Vector2, a: float) -> void:
 		"donut":
 			draw_circle(p, 27, Color("e3a75a", a))
 			draw_circle(p, 23, Color("f28fb0", a))
-			draw_circle(p, 9, Color(KINDS[4][1], a))
+			draw_circle(p, 9, Color("f9e3c0", a))
 			draw_arc(p, 27, 0, TAU, 32, ink, 2)
 			draw_arc(p, 9, 0, TAU, 16, ink, 2)
 		"strawberry":
@@ -392,3 +405,191 @@ func draw_icon(kind: String, p: Vector2, a: float) -> void:
 			draw_arc(p + Vector2(-24, 4), 9, PI / 2, PI * 1.5, 12, ink, 3)
 			draw_circle(p + Vector2(0, -20), 5, Color("5b8fd6", a))
 			draw_line(p + Vector2(-18, 6), p + Vector2(18, 6), Color("5b8fd6", a), 4)
+		_:
+			draw_icon_more(kind, p, a)
+
+
+# ---- 描くための小さな道具
+func poly(pts: Array, col: Color, ink: Color, w := 2.0) -> void:
+	var pa := PackedVector2Array(pts)
+	draw_colored_polygon(pa, col)
+	pa.append(pts[0])
+	draw_polyline(pa, ink, w)
+
+
+func star_pts(c: Vector2, r1: float, r2: float) -> Array:
+	var pts := []
+	for k in 10:
+		var ang := -PI / 2 + k * PI / 5
+		pts.append(c + Vector2(cos(ang), sin(ang)) * (r1 if k % 2 == 0 else r2))
+	return pts
+
+
+func heart(c: Vector2, s: float, col: Color, ink: Color) -> void:
+	draw_circle(c + Vector2(-s * 0.5, -s * 0.2), s * 0.55, col)
+	draw_circle(c + Vector2(s * 0.5, -s * 0.2), s * 0.55, col)
+	draw_colored_polygon(PackedVector2Array([c + Vector2(-s * 1.02, 0), c + Vector2(s * 1.02, 0), c + Vector2(0, s * 1.1)]), col)
+
+
+func eyes(c: Vector2, dx: float, r: float, a: float) -> void:
+	draw_circle(c + Vector2(-dx, 0), r, Color("2b2018", a))
+	draw_circle(c + Vector2(dx, 0), r, Color("2b2018", a))
+
+
+func draw_icon_more(kind: String, p: Vector2, a: float) -> void:
+	var ink := Color("5a3e2b", a)
+	var white := Color("fffdf7", a)
+	match kind:
+		# ---------------- 招待状
+		"envelope":
+			poly([p + Vector2(-28, -18), p + Vector2(28, -18), p + Vector2(28, 18), p + Vector2(-28, 18)], white, ink)
+			draw_polyline(PackedVector2Array([p + Vector2(-28, -18), p + Vector2(0, 4), p + Vector2(28, -18)]), ink, 2)
+		"stamp":
+			draw_rect(Rect2(p + Vector2(-20, -25), Vector2(40, 50)), white)
+			for k in 6:  # ぎざぎざのふち
+				draw_circle(p + Vector2(-20, -21 + k * 8.4), 2.5, Color("d9e4f5", a))
+				draw_circle(p + Vector2(20, -21 + k * 8.4), 2.5, Color("d9e4f5", a))
+			draw_rect(Rect2(p + Vector2(-13, -18), Vector2(26, 36)), Color("8fb8e8", a))
+			draw_circle(p + Vector2(0, -2), 7, Color("f28fb0", a))
+			draw_line(p + Vector2(0, 5), p + Vector2(0, 14), Color("4caf50", a), 3)
+		"pen":
+			draw_line(p + Vector2(-16, 18), p + Vector2(16, -22), Color("2f3e66", a), 11)
+			draw_line(p + Vector2(-6, 6), p + Vector2(-2, 1), Color("e0b040", a), 11)
+			poly([p + Vector2(-21, 15), p + Vector2(-11, 23), p + Vector2(-26, 30)], Color("e0b040", a), ink, 1.5)
+		"ribbon":
+			poly([p + Vector2(0, 0), p + Vector2(-26, -16), p + Vector2(-26, 14)], Color("f06a8a", a), ink)
+			poly([p + Vector2(0, 0), p + Vector2(26, -16), p + Vector2(26, 14)], Color("f06a8a", a), ink)
+			poly([p + Vector2(-4, 4), p + Vector2(-12, 26), p + Vector2(-4, 22)], Color("e05075", a), ink, 1.5)
+			poly([p + Vector2(4, 4), p + Vector2(12, 26), p + Vector2(4, 22)], Color("e05075", a), ink, 1.5)
+			draw_circle(p, 7, Color("e05075", a))
+		"seal":
+			draw_circle(p, 23, Color("c0392b", a))
+			draw_circle(p, 15, Color("a52a1f", a))
+			heart(p + Vector2(0, -2), 7, Color("e8705f", a), ink)
+		"paper":
+			poly([p + Vector2(-20, -27), p + Vector2(20, -27), p + Vector2(20, 27), p + Vector2(-20, 27)], white, ink)
+			for k in 4:
+				draw_line(p + Vector2(-13, -14 + k * 10), p + Vector2(13, -14 + k * 10), Color("b8a890", a), 2)
+		"pencil":
+			draw_line(p + Vector2(-14, 16), p + Vector2(18, -20), Color("f2c230", a), 12)
+			draw_line(p + Vector2(18, -20), p + Vector2(22, -25), Color("f08a9a", a), 12)
+			poly([p + Vector2(-19, 11), p + Vector2(-9, 21), p + Vector2(-26, 28)], Color("f1d9b0", a), ink, 1.5)
+			draw_circle(p + Vector2(-24, 26), 2.5, Color("333333", a))
+		"sticker":
+			poly(star_pts(p, 27, 12), Color("f7d44a", a), ink)
+		# ---------------- 招待するみんな
+		"usagi":
+			for dx in [-9, 9]:
+				draw_rect(Rect2(p + Vector2(dx - 5, -32), Vector2(10, 26)), white)
+				draw_rect(Rect2(p + Vector2(dx - 2, -28), Vector2(4, 18)), Color("f6b6c8", a))
+			draw_circle(p + Vector2(0, 6), 21, white)
+			draw_arc(p + Vector2(0, 6), 21, 0, TAU, 32, ink, 2)
+			eyes(p + Vector2(0, 4), 8, 3, a)
+			draw_circle(p + Vector2(0, 12), 3, Color("f28fb0", a))
+		"tanuki":
+			draw_circle(p + Vector2(-16, -14), 8, Color("8a6a4a", a))
+			draw_circle(p + Vector2(16, -14), 8, Color("8a6a4a", a))
+			draw_circle(p + Vector2(0, 4), 23, Color("a8865f", a))
+			draw_circle(p + Vector2(-9, 0), 8, Color("4a3a2c", a))
+			draw_circle(p + Vector2(9, 0), 8, Color("4a3a2c", a))
+			draw_circle(p + Vector2(0, 14), 9, Color("f3e6cf", a))
+			eyes(p + Vector2(0, 0), 9, 2.5, a)
+			draw_circle(p + Vector2(-9, 0), 1.2, white)
+			draw_circle(p + Vector2(9, 0), 1.2, white)
+			draw_circle(p + Vector2(0, 11), 3, Color("2b2018", a))
+		"kitsune":
+			poly([p + Vector2(-24, -6), p + Vector2(-20, -30), p + Vector2(-6, -12)], Color("e8873a", a), ink)
+			poly([p + Vector2(24, -6), p + Vector2(20, -30), p + Vector2(6, -12)], Color("e8873a", a), ink)
+			poly([p + Vector2(-26, -10), p + Vector2(26, -10), p + Vector2(0, 26)], Color("e8873a", a), ink)
+			poly([p + Vector2(-16, 2), p + Vector2(16, 2), p + Vector2(0, 26)], Color("fff4e6", a), ink, 1.5)
+			eyes(p + Vector2(0, -2), 9, 2.5, a)
+			draw_circle(p + Vector2(0, 22), 3, Color("2b2018", a))
+		"fukurou":
+			poly([p + Vector2(-22, -14), p + Vector2(-16, -30), p + Vector2(-8, -18)], Color("8a6a4a", a), ink, 1.5)
+			poly([p + Vector2(22, -14), p + Vector2(16, -30), p + Vector2(8, -18)], Color("8a6a4a", a), ink, 1.5)
+			draw_circle(p + Vector2(0, 4), 24, Color("9a7a58", a))
+			draw_circle(p + Vector2(-10, 0), 10, white)
+			draw_circle(p + Vector2(10, 0), 10, white)
+			eyes(p + Vector2(0, 0), 10, 4.5, a)
+			poly([p + Vector2(-4, 10), p + Vector2(4, 10), p + Vector2(0, 17)], Color("f0a030", a), ink, 1.5)
+		"carrot":
+			poly([p + Vector2(-12, -12), p + Vector2(12, -12), p + Vector2(0, 28)], Color("f08a30", a), ink)
+			for d in [-8, 0, 8]:
+				draw_line(p + Vector2(0, -12), p + Vector2(d, -28), Color("4caf50", a), 5)
+		"leaf":
+			poly([p + Vector2(0, -28), p + Vector2(18, -6), p + Vector2(10, 18), p + Vector2(0, 24), p + Vector2(-10, 18), p + Vector2(-18, -6)], Color("6cbf6a", a), ink)
+			draw_line(p + Vector2(0, -22), p + Vector2(0, 30), Color("3f8a3e", a), 2)
+		"card":
+			poly([p + Vector2(-18, -26), p + Vector2(18, -26), p + Vector2(18, 26), p + Vector2(-18, 26)], Color("5b7fd6", a), Color("d9b040", a), 4)
+			draw_rect(Rect2(p + Vector2(-12, -19), Vector2(24, 24)), Color("cfe0ff", a))
+			poly(star_pts(p + Vector2(0, -7), 10, 4.5), Color("f7d44a", a), ink, 1)
+			draw_line(p + Vector2(-11, 13), p + Vector2(11, 13), white, 2)
+		"old_letter":
+			poly([p + Vector2(-28, -17), p + Vector2(28, -17), p + Vector2(28, 17), p + Vector2(-28, 17)], Color("efe0c0", a), ink)
+			draw_polyline(PackedVector2Array([p + Vector2(-28, -17), p + Vector2(0, 3), p + Vector2(28, -17)]), ink, 2)
+			draw_circle(p + Vector2(0, 3), 7, Color("c0392b", a))
+		# ---------------- 飲み物
+		"milk":
+			poly([p + Vector2(-14, -20), p + Vector2(10, -20), p + Vector2(18, -26), p + Vector2(16, -14), p + Vector2(18, 24), p + Vector2(-18, 24)], white, ink)
+			draw_rect(Rect2(p + Vector2(-17, 4), Vector2(34, 7)), Color("6a9fe0", a))
+			draw_arc(p + Vector2(-20, 2), 8, PI / 2, PI * 1.5, 10, ink, 3)
+		"lemon":
+			draw_circle(p, 24, Color("f7d44a", a))
+			draw_circle(p, 19, Color("fff3a8", a))
+			for k in 8:
+				var ang := k * TAU / 8
+				draw_line(p, p + Vector2(cos(ang), sin(ang)) * 18, Color("f7d44a", a), 2)
+			draw_arc(p, 24, 0, TAU, 32, ink, 2)
+		"sugar":
+			poly([p + Vector2(-24, -6), p + Vector2(-2, -6), p + Vector2(-2, 16), p + Vector2(-24, 16)], white, ink)
+			poly([p + Vector2(2, -2), p + Vector2(24, -2), p + Vector2(24, 20), p + Vector2(2, 20)], white, ink)
+			poly([p + Vector2(-12, -26), p + Vector2(10, -26), p + Vector2(10, -6), p + Vector2(-12, -6)], white, ink)
+		"tin":
+			draw_rect(Rect2(p + Vector2(-18, -22), Vector2(36, 46)), Color("2e6b4f", a))
+			draw_rect(Rect2(p + Vector2(-20, -27), Vector2(40, 8)), Color("c9a340", a))
+			draw_rect(Rect2(p + Vector2(-12, -8), Vector2(24, 18)), Color("f3e6cf", a))
+			draw_circle(p + Vector2(0, 1), 4, Color("2e6b4f", a))
+			draw_rect(Rect2(p + Vector2(-18, -27), Vector2(36, 51)), ink, false, 2)
+		"mint":
+			poly([p + Vector2(0, 20), p + Vector2(-22, -2), p + Vector2(-14, -22), p + Vector2(-2, -8)], Color("5cc08a", a), ink)
+			poly([p + Vector2(0, 20), p + Vector2(22, -6), p + Vector2(12, -26), p + Vector2(2, -8)], Color("4aa876", a), ink)
+			draw_line(p + Vector2(0, 20), p + Vector2(0, 30), Color("3f8a3e", a), 3)
+		"honey":
+			draw_circle(p + Vector2(0, 6), 20, Color("f2b134", a))
+			draw_arc(p + Vector2(0, 6), 20, 0, TAU, 32, ink, 2)
+			draw_rect(Rect2(p + Vector2(-14, -20), Vector2(28, 9)), Color("c98a2b", a))
+			draw_rect(Rect2(p + Vector2(-14, -20), Vector2(28, 9)), ink, false, 2)
+			draw_circle(p + Vector2(8, 22), 4, Color("f2b134", a))
+		# ---------------- 飾りつけ
+		"flower":
+			for k in 5:
+				var ang := -PI / 2 + k * TAU / 5
+				draw_circle(p + Vector2(cos(ang), sin(ang)) * 14, 11, Color("f48fb1", a))
+			draw_circle(p, 9, Color("f7d44a", a))
+		"candle":
+			draw_rect(Rect2(p + Vector2(-9, -6), Vector2(18, 32)), white)
+			draw_rect(Rect2(p + Vector2(-9, -6), Vector2(18, 32)), ink, false, 2)
+			poly([p + Vector2(0, -28), p + Vector2(7, -16), p + Vector2(0, -9), p + Vector2(-7, -16)], Color("f6a530", a), Color("e0702a", a), 1.5)
+		"bunting":
+			draw_line(p + Vector2(-30, -18), p + Vector2(30, -18), ink, 2)
+			var cols := ["f06a8a", "f7d44a", "6a9fe0"]
+			for k in 3:
+				var x := -24 + k * 20
+				poly([p + Vector2(x - 8, -18), p + Vector2(x + 8, -18), p + Vector2(x, 6)], Color(cols[k], a), ink, 1.5)
+			draw_line(p + Vector2(-30, 8), p + Vector2(30, 8), ink, 2)
+			for k in 2:
+				var x := -14 + k * 20
+				poly([p + Vector2(x - 8, 8), p + Vector2(x + 8, 8), p + Vector2(x, 28)], Color(cols[k + 1], a), ink, 1.5)
+		"lamp":
+			draw_rect(Rect2(p + Vector2(-10, -28), Vector2(20, 6)), Color("5a4636", a))
+			draw_rect(Rect2(p + Vector2(-14, -22), Vector2(28, 36)), Color("ffe48a", a))
+			draw_rect(Rect2(p + Vector2(-14, -22), Vector2(28, 36)), ink, false, 2)
+			draw_line(p + Vector2(0, -22), p + Vector2(0, 14), ink, 2)
+			draw_rect(Rect2(p + Vector2(-16, 14), Vector2(32, 8)), Color("5a4636", a))
+		"star":
+			poly(star_pts(p, 28, 12), Color("f7d44a", a), ink)
+			draw_circle(p + Vector2(-5, -3), 2, Color("2b2018", a))
+			draw_circle(p + Vector2(5, -3), 2, Color("2b2018", a))
+		"heart":
+			heart(p + Vector2(0, -4), 20, Color("e8505f", a), ink)
+			draw_circle(p + Vector2(-9, -10), 4, Color(1, 1, 1, 0.6 * a))

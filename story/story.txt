@@ -24,7 +24,7 @@
 *help
 @ch hitsuji kuma_udegumi
 ららすけ「では、取りかかりますぞ」
-@puzzle cafe1
+@puzzle cake sweets
 @ch hitsuji kuma_kandou
 ららすけ「……ぜんぶ、そろいました！」
 マスター「ありがとうございます。これで明日のお茶会に間に合います」

@@ -25,6 +25,7 @@ var ops: Array = []          # 台本を1行ずつにしたもの
 var labels := {}             # *名前 → 行番号
 var pc := 0
 var flags := {}
+var words := {}             # @let で覚えた言葉（$名前 で使う）
 var visited := {}
 var seen := {}               # 見たエンディング
 var mode := "title"          # title / say / menu / ending / gallery
@@ -127,6 +128,7 @@ func jump(label: String) -> void:
 func start_game() -> void:
 	menu_btn.text = Tr.t("タイトルへ")  # ことばを切り替えたあとでも合うように
 	flags = {}
+	words = {}
 	visited = {}
 	clear_overlay()
 	text_panel.show()
@@ -158,6 +160,8 @@ func step() -> void:
 					"bg": set_bg(a)
 					"ch": set_chars(a)
 					"set": flags[a] = 1
+					"let":  # @let 名前 値 → あとで $名前 で使える（例: 最初に招待状を渡した人）
+						words[a.get_slice(" ", 0)] = a.get_slice(" ", 1)
 					"se": sfx(a)
 					"add": flags[a] = int(flags.get(a, 0)) + 1
 					"goto":
@@ -564,7 +568,11 @@ func show_puzzle(name: String) -> void:
 	puzzle.position = Vector2(0, 230)
 	puzzle.size = Vector2(W, 680)
 	overlay.add_child(puzzle)
-	puzzle.setup(Puzzle.layout_basic())
+	# @puzzle 並べ方 絵柄  （例: @puzzle teapot drink ／ @puzzle $first friends）
+	var args := Array(name.split(" ", false)).map(func(s): return words.get(s.substr(1), "usagi") if s.begins_with("$") else s)
+	puzzle.use_set(args[1] if args.size() > 1 else "sweets")
+	puzzle.setup(Puzzle.layout(args[0]))
+	puzzle.center_in(puzzle.size)
 	var info := label("", 28, Color("5a4636"))
 	info.position = Vector2(40, 940)
 	info.size = Vector2(300, 50)
