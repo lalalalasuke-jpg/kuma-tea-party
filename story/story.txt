@@ -252,6 +252,7 @@
 マスター「おはよう、ららすけさん。最後の仕上げ、飾りつけをお願いできるかな」
 ららすけ「もちろんでございます。さあ、最後の大仕事ですぞ」
 @puzzle hitsuji deco
+@bg cafe_party
 @if fast_deco -> deco_fast
 @ch hitsuji kuma_kandou
 マスター「……うん、すてきなお店になった」
@@ -342,7 +343,8 @@
 @if pon -> pon_talk
 @goto party_rewards2
 *pon_talk
-@ch fukurou ponkichi
+@bg pon_match
+@ch -
 ふくろう「……ポン吉。おまえ、この店に来るのは久しぶりだろう」
 ポン吉「ああ。昔はここで、おまえと夜まで対戦したものだ」
 ふくろう「そこの席だったな。おまえが角砂糖を3つ入れるわしを笑って」
@@ -354,10 +356,12 @@
 @ch kitsune kuma_pokan
 きつね「……えっ。『夜の森の王』と、そのライバルの勝負の続き……！？」
 きつね「け、見学してもいいですか！」
-@ch fukurou ponkichi
+@bg pon_match
+@ch -
 ららすけ「（……10年分のお茶会に、何十年分の勝負の続き。なんとも、ぜいたくな一日ですな）」
 @set pon_seen
 *party_rewards2
+@bg cafe_party
 @ch hitsuji kuma_koucha
 @if fast_drink -> pr_drink
 @goto pr_sweets0
@@ -392,4 +396,8 @@
 *end_good
 @end party_good
 *end_best
+@bg party_best
+@ch -
+マスター「それでは、10周年と……ららすけさんに」
+ららすけ「みなさまに。……乾杯！」
 @end party_best

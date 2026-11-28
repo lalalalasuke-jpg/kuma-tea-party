@@ -18,7 +18,7 @@ const ENDINGS := [
 const EPILOGUE := ["epilogue", "後日談", "いつものお店に、新しい「いつもの」が増えた"]
 const PLACE := {"home": "ららすけの家", "outside": "カードショップ", "oripa": "カードショップ",
 	"shop": "カードショップ", "register": "カードショップ", "showcase": "カードショップ",
-	"cafe": "喫茶店", "home_": "", "park": "公園", "park_bench": "公園", "park_rain": "公園"}
+	"cafe": "喫茶店", "cafe_party": "喫茶店", "pon_match": "喫茶店", "party_best": "喫茶店", "park": "公園", "park_bench": "公園", "park_rain": "公園"}
 
 const NO_FLIP := []  # 左に置いても反転しない立ち絵の名前（正面向きの絵など）
 static var save_path := SAVE  # テスト用に差し替えられるように
