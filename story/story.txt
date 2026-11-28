@@ -17,7 +17,7 @@
 @bg cafe
 @ch kuma
 カラン、とドアのベルが鳴る。この前の手紙の一件から、すっかり行きつけになった喫茶店だ。
-@ch hitsuji kuma
+@ch hitsuji_tameiki kuma
 マスター「……はぁ」
 ららすけ「（おや。マスターが、ため息を……）」
 - 「どうかなさいましたか」と声をかける -> ask
@@ -32,7 +32,7 @@
 @goto ask
 
 *ask
-@ch hitsuji kuma_pokan
+@ch hitsuji_tameiki kuma_pokan
 ららすけ「マスター、なにかお困りごとでも？」
 マスター「ああ、ごめんね。聞こえちゃったか」
 マスター「実はね、このお店、もうすぐ開店して10年になるんだ」
@@ -44,14 +44,14 @@
 - 「カードショップの帰りでもよろしければ」 -> help_later
 
 *help_later
-@ch hitsuji kuma_yareyare
+@ch hitsuji_tameiki kuma_yareyare
 ららすけ「カードショップの帰りでもよろしければ、お手伝いを……」
 マスター「…………はぁ」
 ららすけ「……いえ、今すぐお手伝いいたしましょう。紳士たるもの、困っている方を後回しにはできませんな」
 @goto help_yes
 
 *help_yes
-@ch hitsuji kuma_unazuki
+@ch hitsuji_egao kuma_unazuki
 マスター「本当かい？　助かるよ、ららすけさん」
 マスター「じゃあ、準備することを書き出してみるね」
 準備リスト：招待状を書く／招待状を配る／飲み物をそろえる／お茶菓子をそろえる／飾りつけ
@@ -198,6 +198,7 @@
 *deliver_end
 @bg cafe
 @ch hitsuji kuma
+@ch hitsuji_egao kuma
 マスター「おかえり、ららすけさん。届けてくれてありがとう」
 @if gave_usagi & gave_tanuki & gave_kitsune & gave_fukurou -> deliver_all
 マスター「残りの招待状は、あとでわたしが届けておくね」
@@ -380,7 +381,7 @@
 最初に招待状を届けた相手が、とびきりのお祝いを持ってきてくれた。
 
 *party_end
-@ch hitsuji kuma_kandou
+@ch hitsuji_egao kuma_kandou
 マスター「みんな、来てくれてありがとう。……それから、ららすけさん」
 マスター「ひとりだったら、きっと今日は迎えられなかった。本当にありがとう」
 ららすけ「いえいえ。紳士として、当然のことをしたまででございます」
