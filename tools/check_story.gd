@@ -18,7 +18,12 @@ const ROUTES := {
 	"later_order": [["まずはいつもの紅茶を注文する", "「カードショップの帰りでもよろしければ」", F, BACK], ["drink"], "party_good"],
 	"all_fast": [[ASK, HELP, T, K, U, F, BACK], ALL_FAST, "party_best"],
 	"kitsune_first": [[ASK, HELP, K, BACK], ["sweets", "deco"], "party_good"],
-	"four_fast": [[ASK, HELP, F, T, BACK], ["letter", "friends", "drink", "sweets"], "party_good"],
+	"four_fast": [[ASK, HELP, F, T, BACK], ["letter", "friends", "drink", "sweets"], "party_good", "pon_seen"],
+	# かくし要素（ポン吉おじいちゃん）: たぬき or ふくろうが最初 ＆ 2面を早く解いたときだけ
+	"pon_tanuki": [[ASK, HELP, T, BACK], ["friends"], "party_good", "pon_seen"],
+	"pon_fukurou": [[ASK, HELP, F, U, BACK], ["friends"], "party_good", "pon_seen"],
+	"no_pon_slow": [[ASK, HELP, T, F, BACK], ["drink"], "party_good", "!pon_seen"],
+	"no_pon_usagi": [[ASK, HELP, U, T, F, BACK], ["friends"], "party_good", "!pon_seen"],
 }
 const CHECK_EN := false  # 英語版を作ったら true に
 var ng := 0
@@ -62,8 +67,12 @@ func _initialize() -> void:
 	for r in ROUTES:
 		var res := play(m, ROUTES[r][0], ROUTES[r][1])
 		var want: String = ROUTES[r][2]
+		var need: String = ROUTES[r][3] if ROUTES[r].size() > 3 else ""
+		var has_flag := need != "" and int(m.flags.get(need.trim_prefix("!"), 0)) != 0
 		if res[0] != want:
 			bad("%s: 着いたのは %s" % [r, res[0]])
+		elif need != "" and has_flag == need.begins_with("!"):
+			bad("%s: 旗 %s がちがう" % [r, need])
 		else:
 			print("OK %s → %s（セリフ %d 行・パズル %d 面）" % [r, want, res[1], res[2]])
 	print("ops=%d labels=%d" % [m.ops.size(), m.labels.size()])
