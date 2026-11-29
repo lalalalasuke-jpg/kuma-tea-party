@@ -23,7 +23,7 @@ func _initialize() -> void:
 	m.step()
 	m.finish_typing()
 	await shot("story")
-	m.jump("help")
+	m.jump("letter")
 	m.step()
 	m.step()
 	await shot("puzzle")
