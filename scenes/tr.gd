@@ -69,7 +69,7 @@ const UI := {
 	"くま紳士の顔": "The Bear Gentleman's Face",
 	"おなじ絵柄を2つずつ選んでね。上に何も乗っていなくて、左か右があいている牌だけ取れます": "Match tiles in pairs. You can only take a tile with nothing on top and a free left or right side.",
 	"のこり %d 枚": "%d tiles left",
-	"⏱ %s ／ 目標 %s": "⏱ %s / Target %s",
+	"タイム %s ／ 目標 %s": "Time %s / Target %s", "タイム %s": "Time %s",
 	"もどす": "Undo", "ヒント": "Hint", "まぜる": "Shuffle", "つぎへ": "Next",
 	"取れる組がなくなりました。「まぜる」を押してね": "No more pairs to take. Press \"Shuffle\"!",
 	"ぜんぶそろいました！": "All matched!",

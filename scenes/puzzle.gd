@@ -153,10 +153,10 @@ func update_timer() -> void:
 	if timer_label == null:
 		return
 	if pace == "normal" and show_target:
-		timer_label.text = Tr.t("⏱ %s ／ 目標 %s") % [clock(elapsed), clock(target())]
+		timer_label.text = Tr.t("タイム %s ／ 目標 %s") % [clock(elapsed), clock(target())]
 		timer_label.modulate = Color(1, 1, 1, 1) if beat_target() else Color(1, 1, 1, 0.5)
 	else:
-		timer_label.text = "⏱ " + clock(elapsed)
+		timer_label.text = Tr.t("タイム %s") % clock(elapsed)
 
 
 # ---------------------------------------------------------------- ルール
