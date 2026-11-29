@@ -104,14 +104,14 @@ X: @lalakurosoft
 
 ## X の告知文（画像: cover_ja・3_puzzle_ja・4_reward_ja・6_party_ja）
 
-日本語（PLiCy の URL が決まったら差し替え）:
+日本語:
 ```text
 新作ゲーム「くま紳士のお茶会パズル」☕
 
 いつもの喫茶店が10周年。マスターのお茶会の準備を、牌そろえパズルでお手伝い🐻
 早くそろえるとお茶会がにぎやかに。エンディング3つ＋おまけの面つき。
 ブラウザですぐ遊べます！
-▶ （PLiCy の URL）
+▶ https://plicy.net/GamePlay/242839
 
 #フリーゲーム #PLiCy
 ```
