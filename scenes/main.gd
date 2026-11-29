@@ -682,6 +682,9 @@ func show_puzzle(name: String) -> void:
 	puzzle.stuck.connect(func():
 		sheep.hide()
 		msg.text = Tr.t("取れる組がなくなりました。「まぜる」を押してね"))
+	puzzle.moved.connect(func():  # 1組取れた・まぜた → 「まぜてね」の文とひつじさんを消す
+		sheep.hide()
+		msg.text = "")
 	puzzle.cleared.connect(func():
 		sheep.hide()
 		puzzle_done(msg))

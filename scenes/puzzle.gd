@@ -308,10 +308,13 @@ func after_move() -> void:
 		return
 	if find_pair().is_empty():
 		stuck.emit()
+	else:
+		moved.emit()
 	update_info()
 
 
 signal stuck
+signal moved   # 1組取れた／まぜた（main が「まぜてね」の文やひつじさんの吹き出しを消す）
 
 
 func shuffle_left() -> void:
@@ -321,8 +324,10 @@ func shuffle_left() -> void:
 	if not deal(idx):
 		flatten(idx)
 		deal(idx)
+	idle = 0.0
 	update_info()
 	queue_redraw()
+	moved.emit()
 
 
 func hint() -> void:
