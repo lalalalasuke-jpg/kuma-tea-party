@@ -6,6 +6,15 @@ extends Control
 # 行き詰まったら「まぜる」（残りを同じやり方で配り直す）。
 
 signal cleared
+signal idle_hint   # しばらく1組も取れていない → main がひつじさんのヒントを出す
+
+# ---- タイマー（2026-11-29）: 1組あたりの秒数 × 組の数 = 目標タイム。早く解けたら main が fast_<絵柄> の旗を立てる
+const PACE := {"normal": {"per_pair": 6.0, "idle": 30.0}, "relax": {"per_pair": 10.0, "idle": 15.0}}
+var pace := "normal"
+var elapsed := 0.0
+var idle := 0.0
+var running := false
+var timer_label: Label
 
 const TW := 72.0      # 牌の幅（横9マスで画面に入る）
 const TH := 88.0      # 牌の高さ（縦7マス）
@@ -104,7 +113,44 @@ func setup(cells: Array, seed_value := -1) -> void:
 	for p in cells:
 		tiles.append({"l": p[0], "c": p[1], "r": p[2], "kind": 0, "alive": true})
 	deal(range(tiles.size()))
+	elapsed = 0.0
+	idle = 0.0
+	running = true
 	queue_redraw()
+
+
+func target() -> float:
+	return PACE[pace].per_pair * tiles.size() / 2.0
+
+
+func beat_target() -> bool:
+	return elapsed <= target()
+
+
+static func clock(sec: float) -> String:
+	var s := int(sec)
+	return "%d:%02d" % [s / 60, s % 60]
+
+
+func _process(delta: float) -> void:
+	if not running:
+		return
+	elapsed += delta
+	idle += delta
+	if idle >= PACE[pace].idle:
+		idle = 0.0
+		idle_hint.emit()
+	update_timer()
+
+
+func update_timer() -> void:
+	if timer_label == null:
+		return
+	if pace == "normal":
+		timer_label.text = Tr.t("⏱ %s ／ 目標 %s") % [clock(elapsed), clock(target())]
+		timer_label.modulate = Color(1, 1, 1, 1) if beat_target() else Color(1, 1, 1, 0.5)
+	else:
+		timer_label.text = "⏱ " + clock(elapsed)
 
 
 # ---------------------------------------------------------------- ルール
@@ -234,6 +280,7 @@ func remove_pair(a: int, b: int) -> void:
 	busy = true
 	tiles[a].alive = false
 	tiles[b].alive = false
+	idle = 0.0  # 1組取れたら「手が止まった」の数え直し
 	fading = [a, b]
 	fade = 1.0
 	var tw := create_tween()
@@ -255,6 +302,8 @@ var fade := 1.0:
 func after_move() -> void:
 	update_info()
 	if left() == 0:
+		running = false
+		update_timer()
 		cleared.emit()
 		return
 	if find_pair().is_empty():
@@ -277,6 +326,7 @@ func shuffle_left() -> void:
 
 
 func hint() -> void:
+	idle = 0.0
 	hint_idx = find_pair()
 	queue_redraw()
 

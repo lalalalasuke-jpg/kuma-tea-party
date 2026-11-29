@@ -421,7 +421,7 @@ func show_title() -> void:
 	t.size = Vector2(W, 180)
 	overlay.add_child(t)
 	var y := BG_H + 250
-	var items := [["はじめから", start_game], [Tr.t("エンディング図鑑（%d/%d）") % [seen.size(), ENDINGS.size()], show_gallery]]
+	var items := [["はじめから", show_pace_select], [Tr.t("エンディング図鑑（%d/%d）") % [seen.size(), ENDINGS.size()], show_gallery]]
 	if all_seen():  # 全部見たら後日談がひらく
 		items.append(["おまけ：後日談", start_epilogue])
 	for item in items:
@@ -444,6 +444,47 @@ func show_title() -> void:
 		toggle_sound()
 		sb.text = sound_text())
 	overlay.add_child(sb)
+
+
+# のんびり／ふつう（はじめからを押したあと）。目標タイムのゆるさと、ひつじさんがヒントを出すまでの時間が変わる
+var pace := "normal"
+
+
+func show_pace_select() -> void:
+	mode = "title"
+	cover(Color("f6efe4"))
+	var t := label("あそびかたを選んでね", 40, Color("5a4636"))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.position = Vector2(0, 200)
+	t.size = Vector2(W, 70)
+	overlay.add_child(t)
+	var y := 330
+	for item in [["relax", "のんびり", "目標タイムはゆったり。\n手が止まったら、ひつじさんがすぐにヒントをくれます"],
+			["normal", "ふつう", "目標タイムがあります。\n早くそろえるほど、お茶会がにぎやかに"]]:
+		var b := button(item[1], 36)
+		b.position = Vector2(120, y)
+		b.size = Vector2(W - 240, 100)
+		var p: String = item[0]
+		b.pressed.connect(func():
+			pace = p
+			start_game())
+		overlay.add_child(b)
+		var d := label(item[2], 24, Color("8a7464"))
+		d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		d.position = Vector2(40, y + 110)
+		d.size = Vector2(W - 80, 80)
+		overlay.add_child(d)
+		y += 260
+	var note := label("どちらでも、ヒントと「まぜる」は何回でも使えます", 24, Color("8a7464"))
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.position = Vector2(0, y + 20)
+	note.size = Vector2(W, 40)
+	overlay.add_child(note)
+	var back := button("もどる", 28)
+	back.position = Vector2(200, 1100)
+	back.size = Vector2(W - 400, 80)
+	back.pressed.connect(show_title)
+	overlay.add_child(back)
 
 
 func toggle_lang() -> void:
@@ -574,7 +615,9 @@ func show_puzzle(name: String) -> void:
 	overlay.add_child(puzzle)
 	# @puzzle 並べ方 絵柄  （例: @puzzle teapot drink ／ @puzzle $first friends）
 	var args := Array(name.split(" ", false)).map(func(s): return words.get(s.substr(1), "usagi") if s.begins_with("$") else s)
-	puzzle.use_set(args[1] if args.size() > 1 else "sweets")
+	puzzle_set = args[1] if args.size() > 1 else "sweets"
+	puzzle.use_set(puzzle_set)
+	puzzle.pace = pace
 	puzzle.setup(Puzzle.layout(args[0]))
 	puzzle.center_in(puzzle.size)
 	var info := label("", 28, Color("5a4636"))
@@ -598,13 +641,62 @@ func show_puzzle(name: String) -> void:
 	msg.position = Vector2(0, 1030)
 	msg.size = Vector2(W, 50)
 	overlay.add_child(msg)
-	puzzle.stuck.connect(func(): msg.text = Tr.t("取れる組がなくなりました。「まぜる」を押してね"))
-	puzzle.cleared.connect(func(): puzzle_done(msg))
+	# タイマー（右上に小さく。のんびりは目標を出さず、さらに小さく）
+	var tl := label("", 26 if pace == "normal" else 22, Color("8a7464"))
+	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tl.position = Vector2(W - 360, 200)
+	tl.size = Vector2(340, 36)
+	overlay.add_child(tl)
+	puzzle.timer_label = tl
+	puzzle.update_timer()
+	# 手が止まったら、ひつじさんがヒント（左下に顔と吹き出し）
+	var sheep := Control.new()
+	sheep.position = Vector2(20, 1010)
+	sheep.size = Vector2(W - 40, 150)
+	sheep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sheep.hide()
+	overlay.add_child(sheep)
+	var face := TextureRect.new()
+	face.texture = load("res://art/ch/hitsuji_egao.png")
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.size = Vector2(130, 150)
+	sheep.add_child(face)
+	var bubble := Panel.new()
+	bubble.add_theme_stylebox_override("panel", box(Color("fffaf0"), Color("a0522d")))
+	bubble.position = Vector2(140, 25)
+	bubble.size = Vector2(W - 200, 100)
+	sheep.add_child(bubble)
+	var say := label("", 26, Color("5a4636"))
+	say.position = Vector2(20, 10)
+	say.size = Vector2(W - 240, 80)
+	say.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	say.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	bubble.add_child(say)
+	puzzle.idle_hint.connect(func():
+		puzzle.hint()
+		say.text = Tr.t(SHEEP_HINTS[randi() % SHEEP_HINTS.size()])
+		msg.text = ""
+		sheep.show()
+		sfx("click", 1.3))
+	puzzle.stuck.connect(func():
+		sheep.hide()
+		msg.text = Tr.t("取れる組がなくなりました。「まぜる」を押してね"))
+	puzzle.cleared.connect(func():
+		sheep.hide()
+		puzzle_done(msg))
+
+
+const SHEEP_HINTS := ["光っている2枚、そろいそうだよ", "ゆっくりで大丈夫。光っているところを見てみて", "その2枚、おそろいみたいだね"]
+var puzzle_set := ""
 
 
 func puzzle_done(msg: Label) -> void:
 	sfx("jingle")
 	msg.text = Tr.t("ぜんぶそろいました！")
+	if puzzle.beat_target():  # 目標より早い → fast_<絵柄> の旗（台本の @if fast_letter など）
+		flags["fast_" + puzzle_set] = 1
+		msg.text = Tr.t("目標より早くそろいました！")
 	var b := button("つぎへ", 30)
 	b.position = Vector2(200, 1100)
 	b.size = Vector2(W - 400, 90)
