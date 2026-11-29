@@ -15,6 +15,7 @@ var elapsed := 0.0
 var idle := 0.0
 var running := false
 var timer_label: Label
+var show_target := true  # おまけの面は目標タイムを出さない
 
 const TW := 72.0      # 牌の幅（横9マスで画面に入る）
 const TH := 88.0      # 牌の高さ（縦7マス）
@@ -34,6 +35,10 @@ const SETS := {
 		["donut", "f9e3c0"], ["strawberry", "fbd5cf"], ["pudding", "fff0b3"], ["teapot", "d9e4f5"]],
 	"deco": [["flower", "f7d9e4"], ["candle", "f6ecd8"], ["bunting", "e3eef7"], ["lamp", "fbecc4"],
 		["ribbon", "f7cfd8"], ["star", "e6dcf5"], ["heart", "fbd5cf"], ["teacup", "f3d9c4"]],
+	# おまけ「特製ブレンド」: 12種（似た色が多くて見分けがむずかしい）
+	"blend": [["teacup", "f3d9c4"], ["teapot", "d9e4f5"], ["cake", "f7cfd8"], ["cookie", "efe0b8"],
+		["macaron", "d6ecd9"], ["strawberry", "fbd5cf"], ["lemon", "fbf3c4"], ["honey", "fbe6c0"],
+		["envelope", "f3e6cf"], ["star", "e6dcf5"], ["flower", "f7d9e4"], ["mint", "dcf0dc"]],
 }
 var kinds: Array = SETS["sweets"]
 
@@ -147,7 +152,7 @@ func _process(delta: float) -> void:
 func update_timer() -> void:
 	if timer_label == null:
 		return
-	if pace == "normal":
+	if pace == "normal" and show_target:
 		timer_label.text = Tr.t("⏱ %s ／ 目標 %s") % [clock(elapsed), clock(target())]
 		timer_label.modulate = Color(1, 1, 1, 1) if beat_target() else Color(1, 1, 1, 0.5)
 	else:

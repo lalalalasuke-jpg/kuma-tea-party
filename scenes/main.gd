@@ -15,7 +15,8 @@ const ENDINGS := [
 	["party_good", "にぎやかなお茶会", "ごほうびがお茶会を少しだけ豪華にした"],
 	["party_best", "最高のお茶会", "5つのごほうびが全部そろった、10年でいちばんの日"],
 ]
-const EPILOGUE := ["epilogue", "後日談", "いつものお店に、新しい「いつもの」が増えた"]
+# おまけ（エンディングを1つ見るとひらく。図鑑の数には入れない）
+const BLEND := ["blend", "マスターの特製ブレンド", "くま紳士の顔に並んだ茶葉の缶を、ぜんぶそろえた"]
 const PLACE := {"home": "ららすけの家", "outside": "カードショップ", "oripa": "カードショップ",
 	"shop": "カードショップ", "register": "カードショップ", "showcase": "カードショップ",
 	"cafe": "喫茶店", "cafe_party": "喫茶店", "pon_match": "喫茶店", "party_best": "喫茶店", "park": "公園", "park_bench": "公園", "park_rain": "公園"}
@@ -421,9 +422,9 @@ func show_title() -> void:
 	t.size = Vector2(W, 180)
 	overlay.add_child(t)
 	var y := BG_H + 250
-	var items := [["はじめから", show_pace_select], [Tr.t("エンディング図鑑（%d/%d）") % [seen.size(), ENDINGS.size()], show_gallery]]
-	if all_seen():  # 全部見たら後日談がひらく
-		items.append(["おまけ：後日談", start_epilogue])
+	var items := [["はじめから", show_pace_select], [Tr.t("エンディング図鑑（%d/%d）") % [endings_seen(), ENDINGS.size()], show_gallery]]
+	if endings_seen() > 0:  # エンディングを1つ見たら、おまけの面がひらく
+		items.append(["おまけ：マスターの特製ブレンド", start_blend])
 	for item in items:
 		var b := button(item[0], 30)
 		b.position = Vector2(120, y)
@@ -497,22 +498,27 @@ func all_seen() -> bool:
 	return ENDINGS.all(func(x): return seen.has(x[0]))
 
 
-func start_epilogue() -> void:
+func endings_seen() -> int:
+	return ENDINGS.filter(func(x): return seen.has(x[0])).size()
+
+
+func start_blend() -> void:
+	pace = "normal"
 	start_game()
-	jump("epilogue")
+	jump("blend")
 	step()
 
 
 func show_ending(id: String) -> void:
 	mode = "ending"
-	var epi := id == "epilogue"  # 後日談は図鑑には入れない
+	var epi := id == "blend"  # おまけは図鑑の数には入れない（図鑑の下に別に出す）
 	var first := false
 	if not epi:
 		first = not seen.has(id)
-		seen[id] = true
-		write_save()
+	seen[id] = true
+	write_save()
 	text_panel.hide()
-	var e: Array = EPILOGUE if epi else ENDINGS.filter(func(x): return x[0] == id)[0]
+	var e: Array = BLEND if epi else ENDINGS.filter(func(x): return x[0] == id)[0]
 	if is_inside_tree():
 		await get_tree().create_timer(0.4).timeout
 	play_bgm("")
@@ -532,7 +538,7 @@ func show_ending(id: String) -> void:
 	s.size = Vector2(W - 120, 120)
 	overlay.add_child(s)
 	if first:
-		var n := label(Tr.t("エンディング図鑑に登録しました（%d/%d）") % [seen.size(), ENDINGS.size()], 24, Color("ffd27a"))
+		var n := label(Tr.t("エンディング図鑑に登録しました（%d/%d）") % [endings_seen(), ENDINGS.size()], 24, Color("ffd27a"))
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		n.position = Vector2(0, 720)
 		n.size = Vector2(W, 40)
@@ -582,6 +588,22 @@ func show_gallery() -> void:
 		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		p.add_child(body)
 		y += 172
+	# おまけ（ひらいていたら）
+	if endings_seen() > 0:
+		var got_b := seen.has(BLEND[0])
+		var pb := Panel.new()
+		pb.position = Vector2(40, y + 10)
+		pb.size = Vector2(W - 80, 130)
+		pb.add_theme_stylebox_override("panel", box(Color("fff6dc") if got_b else Color("e6ddd0"), Color("b07a1e")))
+		overlay.add_child(pb)
+		var hb := label(Tr.t("おまけ：") + (Tr.t(BLEND[1]) if got_b else Tr.t("？？？")), 28, Color("5a4636"))
+		hb.position = Vector2(24, 16)
+		pb.add_child(hb)
+		var bb := label(Tr.t(BLEND[2]) if got_b else "タイトルの「おまけ」から挑戦できます", 22, Color("6a5a4c"))
+		bb.position = Vector2(24, 62)
+		bb.size = Vector2(W - 128, 60)
+		bb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		pb.add_child(bb)
 	var b := button("もどる", 30)
 	b.position = Vector2(160, 1040 + 50)
 	b.size = Vector2(W - 320, 90)
@@ -604,6 +626,7 @@ func show_puzzle(name: String) -> void:
 	# 集めたごほうび（左上）
 	var rw := label(reward_text(), 24, Color("b07a1e"))
 	reward_label = rw
+	rw.visible = REWARDS.has(puzzle_set)
 	rw.position = Vector2(30, 26)
 	rw.size = Vector2(400, 40)
 	overlay.add_child(rw)
@@ -626,6 +649,7 @@ func show_puzzle(name: String) -> void:
 	overlay.add_child(puzzle)
 	puzzle.use_set(puzzle_set)
 	puzzle.pace = pace
+	puzzle.show_target = REWARDS.has(puzzle_set)
 	puzzle.setup(Puzzle.layout(args[0]))
 	puzzle.center_in(puzzle.size)
 	var info := label("", 24, Color("5a4636"))
@@ -710,7 +734,8 @@ func reward_text() -> String:
 
 # 並べ方の名前 → 見出しの「〇〇の形」
 const SHAPES := {"envelope": "封筒", "usagi": "うさぎさんの顔", "tanuki": "たぬきくんの顔", "kitsune": "きつねくんの顔",
-	"fukurou": "ふくろうさんの顔", "teapot": "ティーポット", "cake": "ケーキ", "hitsuji": "マスターの顔"}
+	"fukurou": "ふくろうさんの顔", "teapot": "ティーポット", "cake": "ケーキ", "hitsuji": "マスターの顔",
+	"kuma": "くま紳士の顔"}
 # 絵柄（面）→ 目標より早く解けたときのお茶会のごほうび（台本 story.txt のお茶会の場面と合わせる）
 const REWARDS := {"letter": ["みんなのおめかし", "招待状に合わせて、お客さんがおめかしして来てくれる"],
 	"friends": ["とびきりのお祝い", "最初に招待状を届けた相手が、お祝いを持ってきてくれる"],
@@ -722,7 +747,7 @@ const REWARDS := {"letter": ["みんなのおめかし", "招待状に合わせ�
 func puzzle_done(msg: Label) -> void:
 	sfx("jingle")
 	msg.text = Tr.t("ぜんぶそろいました！")
-	if puzzle.beat_target():  # 目標より早い → fast_<絵柄> の旗（台本の @if fast_letter など）
+	if REWARDS.has(puzzle_set) and puzzle.beat_target():  # 目標より早い → fast_<絵柄> の旗（台本の @if fast_letter など）
 		flags["fast_" + puzzle_set] = 1
 		msg.text = Tr.t("目標より早くそろいました！")
 		reward_card(puzzle_set)
