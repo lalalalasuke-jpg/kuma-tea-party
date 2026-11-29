@@ -598,44 +598,51 @@ func show_puzzle(name: String) -> void:
 	text_panel.hide()
 	play_bgm("day")
 	cover(Color("f6efe4"))
-	var head := label("おなじ絵柄を2つずつ選んでね", 30, Color("5a4636"))
+	# @puzzle 並べ方 絵柄  （例: @puzzle teapot drink ／ @puzzle $first friends）
+	var args := Array(name.split(" ", false)).map(func(s): return words.get(s.substr(1), "usagi") if s.begins_with("$") else s)
+	puzzle_set = args[1] if args.size() > 1 else "sweets"
+	# 集めたごほうび（左上）
+	var rw := label(reward_text(), 24, Color("b07a1e"))
+	reward_label = rw
+	rw.position = Vector2(30, 26)
+	rw.size = Vector2(400, 40)
+	overlay.add_child(rw)
+	# 見出し = 今回の並べ方の形（せっかくの形に気づいてもらう）
+	var head := label(Tr.t("%sの形") % Tr.t(SHAPES.get(args[0], "")), 34, Color("5a4636"))
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	head.position = Vector2(0, 110)
+	head.position = Vector2(0, 92)
 	head.size = Vector2(W, 50)
 	overlay.add_child(head)
-	var rule := label("上に何も乗っていなくて、左か右があいている牌だけ取れます", 22, Color("8a7464"))
+	var rule := label("おなじ絵柄を2つずつ選んでね。上に何も乗っていなくて、左か右があいている牌だけ取れます", 20, Color("8a7464"))
 	rule.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	rule.position = Vector2(0, 160)
-	rule.size = Vector2(W, 36)
+	rule.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rule.position = Vector2(40, 142)
+	rule.size = Vector2(W - 80, 56)
 	overlay.add_child(rule)
 	puzzle = Puzzle.new()
 	puzzle.set_meta("main", self)
 	puzzle.position = Vector2(0, 230)
 	puzzle.size = Vector2(W, 680)
 	overlay.add_child(puzzle)
-	# @puzzle 並べ方 絵柄  （例: @puzzle teapot drink ／ @puzzle $first friends）
-	var args := Array(name.split(" ", false)).map(func(s): return words.get(s.substr(1), "usagi") if s.begins_with("$") else s)
-	puzzle_set = args[1] if args.size() > 1 else "sweets"
 	puzzle.use_set(puzzle_set)
 	puzzle.pace = pace
 	puzzle.setup(Puzzle.layout(args[0]))
 	puzzle.center_in(puzzle.size)
-	var info := label("", 28, Color("5a4636"))
-	info.position = Vector2(40, 940)
-	info.size = Vector2(300, 50)
+	var info := label("", 24, Color("5a4636"))
+	info.position = Vector2(30, 204)
+	info.size = Vector2(300, 36)
 	overlay.add_child(info)
 	puzzle.info = info
 	puzzle.update_info()
-	var hint_b := button("ヒント", 28)
-	hint_b.position = Vector2(W - 380, 930)
-	hint_b.size = Vector2(160, 70)
-	hint_b.pressed.connect(puzzle.hint)
-	overlay.add_child(hint_b)
-	var mix_b := button("まぜる", 28)
-	mix_b.position = Vector2(W - 200, 930)
-	mix_b.size = Vector2(160, 70)
-	mix_b.pressed.connect(puzzle.shuffle_left)
-	overlay.add_child(mix_b)
+	# ボタン: もどす（1手）・ヒント・まぜる（どれも何回でも、罰なし）
+	var bx := 40
+	for item in [["もどす", puzzle.undo], ["ヒント", puzzle.hint], ["まぜる", puzzle.shuffle_left]]:
+		var b := button(item[0], 28)
+		b.position = Vector2(bx, 930)
+		b.size = Vector2(200, 70)
+		b.pressed.connect(item[1])
+		overlay.add_child(b)
+		bx += 220
 	var msg := label("", 30, Color("c0502a"))
 	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg.position = Vector2(0, 1030)
@@ -644,7 +651,7 @@ func show_puzzle(name: String) -> void:
 	# タイマー（右上に小さく。のんびりは目標を出さず、さらに小さく）
 	var tl := label("", 26 if pace == "normal" else 22, Color("8a7464"))
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	tl.position = Vector2(W - 360, 200)
+	tl.position = Vector2(W - 360, 204)
 	tl.size = Vector2(340, 36)
 	overlay.add_child(tl)
 	puzzle.timer_label = tl
@@ -692,6 +699,24 @@ func show_puzzle(name: String) -> void:
 
 const SHEEP_HINTS := ["光っている2枚、そろいそうだよ", "ゆっくりで大丈夫。光っているところを見てみて", "その2枚、おそろいみたいだね"]
 var puzzle_set := ""
+var reward_label: Label
+
+
+func reward_text() -> String:
+	var got := 0
+	for k in REWARDS:
+		got += int(flags.get("fast_" + k, 0))
+	return Tr.t("ごほうび ") + "★".repeat(got) + "☆".repeat(REWARDS.size() - got)
+
+# 並べ方の名前 → 見出しの「〇〇の形」
+const SHAPES := {"envelope": "封筒", "usagi": "うさぎさんの顔", "tanuki": "たぬきくんの顔", "kitsune": "きつねくんの顔",
+	"fukurou": "ふくろうさんの顔", "teapot": "ティーポット", "cake": "ケーキ", "hitsuji": "マスターの顔"}
+# 絵柄（面）→ 目標より早く解けたときのお茶会のごほうび（台本 story.txt のお茶会の場面と合わせる）
+const REWARDS := {"letter": ["みんなのおめかし", "招待状に合わせて、お客さんがおめかしして来てくれる"],
+	"friends": ["とびきりのお祝い", "最初に招待状を届けた相手が、お祝いを持ってきてくれる"],
+	"drink": ["とっておきの紅茶", "マスターが、棚の奥の茶葉を開けてくれる"],
+	"sweets": ["10周年のケーキ", "マスターが、大きなケーキを焼いてくれる"],
+	"deco": ["花のアーチ", "お店の入り口に、花のアーチができる"]}
 
 
 func puzzle_done(msg: Label) -> void:
@@ -700,6 +725,8 @@ func puzzle_done(msg: Label) -> void:
 	if puzzle.beat_target():  # 目標より早い → fast_<絵柄> の旗（台本の @if fast_letter など）
 		flags["fast_" + puzzle_set] = 1
 		msg.text = Tr.t("目標より早くそろいました！")
+		reward_card(puzzle_set)
+		reward_label.text = reward_text()
 	var b := button("つぎへ", 30)
 	b.position = Vector2(200, 1100)
 	b.size = Vector2(W - 400, 90)
@@ -709,6 +736,45 @@ func puzzle_done(msg: Label) -> void:
 		mode = "say"
 		step())
 	overlay.add_child(b)
+
+
+# 早く解けたときの「ごほうび」カード（パズルの場所＝もう牌は全部消えている）
+func reward_card(set_name: String) -> void:
+	if not REWARDS.has(set_name):
+		return
+	var card := Panel.new()
+	card.add_theme_stylebox_override("panel", box(Color("fffaf0"), Color("c9a24a")))
+	card.position = Vector2(110, 380)
+	card.size = Vector2(W - 220, 380)
+	card.pivot_offset = card.size / 2
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(card)
+	var t := label("ごほうび", 28, Color("b07a1e"))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.position = Vector2(0, 28)
+	t.size = Vector2(card.size.x, 40)
+	card.add_child(t)
+	var star := label("★", 72, Color("e8b53a"))
+	star.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	star.position = Vector2(0, 72)
+	star.size = Vector2(card.size.x, 90)
+	card.add_child(star)
+	var nm := label(REWARDS[set_name][0], 36, Color("5a4636"))
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nm.position = Vector2(0, 175)
+	nm.size = Vector2(card.size.x, 50)
+	card.add_child(nm)
+	var d := label(REWARDS[set_name][1], 22, Color("8a7464"))
+	d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d.position = Vector2(30, 240)
+	d.size = Vector2(card.size.x - 60, 110)
+	card.add_child(d)
+	card.scale = Vector2(0.6, 0.6)
+	card.modulate.a = 0.0
+	var tw2 := create_tween().set_parallel()
+	tw2.tween_property(card, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw2.tween_property(card, "modulate:a", 1.0, 0.25)
 
 
 # ---------------------------------------------------------------- 保存

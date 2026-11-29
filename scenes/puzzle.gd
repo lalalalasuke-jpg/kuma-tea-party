@@ -133,6 +133,7 @@ static func clock(sec: float) -> String:
 
 
 func _process(delta: float) -> void:
+	update_fx(delta)
 	if not running:
 		return
 	elapsed += delta
@@ -262,6 +263,7 @@ func tap(i: int) -> void:
 		return
 	if picked == -1:
 		picked = i
+		pop(i)
 		owner_sfx("click")
 	elif picked == i:
 		picked = -1
@@ -272,14 +274,85 @@ func tap(i: int) -> void:
 		remove_pair(a, i)
 	else:
 		picked = i
+		pop(i)
 		owner_sfx("click")
 	queue_redraw()
+
+
+# ---------------------------------------------------------------- 1手もどす（2026-11-29）
+var history := []   # 取った組 [a, b] の順番。「まぜる」で絵柄が変わるので、まぜたら空にする
+
+
+func can_undo() -> bool:
+	return not history.is_empty() and not busy and running
+
+
+func undo() -> void:
+	if not can_undo():
+		return
+	var pr: Array = history.pop_back()
+	for i in pr:
+		tiles[i].alive = true
+		sparkle(i, Color("9ad0c8"))
+	picked = -1
+	hint_idx = []
+	idle = 0.0
+	update_info()
+	queue_redraw()
+	moved.emit()
+
+
+# ---------------------------------------------------------------- キラキラ（選んだとき・消えたとき）
+var parts := []     # {p, v, life, max, col, r}
+var rings := []     # {c, life}
+
+
+func pop(i: int) -> void:
+	rings.append({"c": tile_rect(tiles[i]).get_center(), "life": 0.3})
+
+
+func sparkle(i: int, col := Color("ffd76a")) -> void:
+	var c := tile_rect(tiles[i]).get_center()
+	for k in 10:
+		var ang := TAU * k / 10.0 + randf() * 0.4
+		var sp := randf_range(90.0, 170.0)
+		var life := randf_range(0.4, 0.6)
+		parts.append({"p": c, "v": Vector2(cos(ang), sin(ang)) * sp, "life": life, "max": life,
+			"col": col if k % 2 == 0 else Color("fff4d0"), "r": randf_range(5.0, 9.0)})
+
+
+func update_fx(delta: float) -> void:
+	if parts.is_empty() and rings.is_empty():
+		return
+	for p in parts:
+		p.life -= delta
+		p.p += p.v * delta
+		p.v *= 0.9
+	parts = parts.filter(func(p): return p.life > 0.0)
+	for r in rings:
+		r.life -= delta
+	rings = rings.filter(func(r): return r.life > 0.0)
+	queue_redraw()
+
+
+func draw_fx() -> void:
+	for r in rings:
+		var k: float = 1.0 - r.life / 0.3
+		draw_arc(r.c, 30.0 + 26.0 * k, 0.0, TAU, 32, Color("e0702a", 0.7 * (1.0 - k)), 4.0)
+	for p in parts:
+		var k: float = p.life / p.max
+		var col: Color = p.col
+		col.a = k
+		draw_colored_polygon(PackedVector2Array(star_pts(p.p, p.r * (0.6 + 0.4 * k), p.r * 0.45)), col)
 
 
 func remove_pair(a: int, b: int) -> void:
 	busy = true
 	tiles[a].alive = false
 	tiles[b].alive = false
+	history.append([a, b])
+	sparkle(a)
+	sparkle(b)
 	idle = 0.0  # 1組取れたら「手が止まった」の数え直し
 	fading = [a, b]
 	fade = 1.0
@@ -319,6 +392,7 @@ signal moved   # 1組取れた／まぜた（main が「まぜてね」の文や
 
 func shuffle_left() -> void:
 	picked = -1
+	history.clear()  # 絵柄が配り直されるので、もどせなくする
 	hint_idx = []
 	var idx := range(tiles.size()).filter(func(i): return tiles[i].alive)
 	if not deal(idx):
@@ -382,6 +456,7 @@ func _draw() -> void:
 		if i == shake_i:
 			rc.position.x += shake_x
 		draw_tile(rc, t, i, a)
+	draw_fx()
 
 
 func draw_tile(rc: Rect2, t: Dictionary, i: int, a: float) -> void:

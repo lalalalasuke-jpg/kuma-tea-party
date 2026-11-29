@@ -46,7 +46,19 @@ func _initialize() -> void:
 	await shot("timer_normal")
 	p.idle = 999.0
 	await shot("sheep_hint")
+	# 2組取って1手もどす
+	for k in 2:
+		var pr := p.find_pair()
+		p.tap(pr[0])
+		p.tap(pr[1])
+		await create_timer(0.4).timeout
+	var before := p.left()
+	p.undo()
+	print("undo: ", before, " -> ", p.left())
+	await create_timer(0.1).timeout
+	await shot("undo_fx")
 	await solve(p)
+	await create_timer(0.5).timeout
 	await shot("clear_fast")
 	print("fast_letter = ", m.flags.get("fast_letter", 0), "  elapsed=", p.elapsed, " target=", p.target())
 	# のんびり: 目標をこえた → 旗なし
