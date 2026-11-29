@@ -122,7 +122,7 @@ New game: The Bear Gentleman's Tea Party Puzzle ☕
 
 Help the cafe Master prepare a tenth-anniversary tea party, one tile-matching puzzle at a time. 3 endings + a bonus stage. Plays in your browser (EN/JP).
 
-▶ （itch.io の URL）
+▶ https://lalasuke.itch.io/kuma-tea-party
 
 #indiegame #itchio
 ```
