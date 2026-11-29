@@ -87,3 +87,42 @@ X: @lalakurosoft
 
 - PLiCy: パズル / アドベンチャー / ほのぼの / 動物 / 短編 / スマホ対応
 - itch.io: Puzzle, Mahjong-solitaire-like, Tile Matching, Cozy, Cute, Short, Visual Novel, Animals
+
+## itch.io の設定メモ
+
+- Title: The Bear Gentleman's Tea Party Puzzle ／ Project URL: kuma-tea-party
+- Kind of project: HTML ／ zip（build/kuma-tea-party-web.zip）をアップして「This file will be played in the browser」にチェック
+- Embed options: Viewport 450×800（縦）／ Mobile friendly にチェック（Orientation: Portrait）／ Fullscreen button にチェック
+- SharedArrayBuffer support: チェック不要（スレッドなしの書き出し）
+- Classification: Games ／ Genre: Puzzle ／ Tags: cozy, cute, short, tile-matching, puzzle, visual-novel, multiple-endings, animals
+- **AI generation disclosure: 「Yes」→ 使ったもの: Code・Graphics・Sound・Text**
+- Language: English, Japanese
+- Visibility: 最初は Draft（下書き）→ 動作確認してから Public
+
+## タグ（PLiCy 向け・日本語）
+パズル, アドベンチャー, ノベル, マルチエンディング, ほのぼの, 短編, 動物, スマホ対応, AI
+
+## X の告知文（画像: cover_ja・3_puzzle_ja・4_reward_ja・6_party_ja）
+
+日本語（PLiCy の URL が決まったら差し替え）:
+```text
+新作ゲーム「くま紳士のお茶会パズル」☕
+
+いつもの喫茶店が10周年。マスターのお茶会の準備を、牌そろえパズルでお手伝い🐻
+早くそろえるとお茶会がにぎやかに。エンディング3つ＋おまけの面つき。
+ブラウザですぐ遊べます！
+▶ （PLiCy の URL）
+
+#フリーゲーム #PLiCy
+```
+
+英語（返信につなげる用）:
+```text
+New game: The Bear Gentleman's Tea Party Puzzle ☕
+
+Help the cafe Master prepare a tenth-anniversary tea party, one tile-matching puzzle at a time. 3 endings + a bonus stage. Plays in your browser (EN/JP).
+
+▶ （itch.io の URL）
+
+#indiegame #itchio
+```
