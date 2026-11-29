@@ -543,8 +543,8 @@ func show_ending(id: String) -> void:
 		n.position = Vector2(0, 720)
 		n.size = Vector2(W, 40)
 		overlay.add_child(n)
-		if all_seen():
-			var u := label("後日談がひらきました！　タイトルから見られます", 24, Color("ffd27a"))
+		if endings_seen() == 1:  # はじめてのエンディング → おまけがひらく
+			var u := label("おまけ「マスターの特製ブレンド」がひらきました！", 24, Color("ffd27a"))
 			u.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			u.position = Vector2(0, 770)
 			u.size = Vector2(W, 40)

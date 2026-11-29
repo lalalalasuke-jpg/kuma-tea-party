@@ -1,0 +1,327 @@
+# 台本（story.txt）の英語版。ja: の行が台本の文とまったく同じなら、英語のときに en: の文が出る。
+# 台本の日本語を直したら、ここの ja: と en: も直すこと（直し忘れは tools/check_story.gd が「英訳がない」と教えてくれる）。
+# 英語のららすけは、ていねいな英国紳士ふう（前作「くま紳士と迷子の手紙」とそろえる）。
+
+# ---- 話す人の名前
+ja: ららすけ
+en: Lalasuke
+ja: うさぎ
+en: Bunny
+ja: たぬき
+en: Tanuki
+ja: きつね
+en: Fox
+ja: ふくろう
+en: Owl
+ja: マスター
+en: Master
+ja: ポン吉
+en: Ponkichi
+
+# ---- お話
+ja: お休みの昼下がり。くま紳士ららすけは、いつものカードショップへ向かっていた。
+en: A lazy afternoon off. Lalasuke, the gentleman bear, was on his way to the usual card shop.
+ja: ……その前に、少しひと息。紅茶を一杯いただいてからにしますかな
+en: ...But first, a little break. Perhaps a cup of tea before I go.
+ja: カラン、とドアのベルが鳴る。この前の手紙の一件から、すっかり行きつけになった喫茶店だ。
+en: The door chimes with a soft clang. Ever since the business with the lost letter, this cafe has become one of his regular haunts.
+ja: ……はぁ
+en: ...Sigh.
+ja: （おや。マスターが、ため息を……）
+en: (Oh my. The Master just sighed...)
+ja: 「どうかなさいましたか」と声をかける
+en: Ask, "Is something the matter?"
+ja: まずはいつもの紅茶を注文する
+en: Order the usual tea first
+ja: あ、いらっしゃい。いつもの紅茶だね。……はい、どうぞ
+en: Ah, welcome. Your usual tea, right? ...Here you go.
+ja: ……ふむ。今日も良い香りですな
+en: ...Mm. A lovely aroma, as always.
+ja: （やはり、ため息を……）
+en: (Another sigh, I see...)
+ja: マスター、なにかお困りごとでも？
+en: Master, is something troubling you?
+ja: ああ、ごめんね。聞こえちゃったか
+en: Oh, sorry. You heard that, huh.
+ja: 実はね、このお店、もうすぐ開店して10年になるんだ
+en: The thing is, this cafe is about to turn ten years old.
+ja: それはおめでとうございます！
+en: Why, congratulations!
+ja: ありがとう。それで、いつも来てくれるみんなを呼んで、お茶会を開こうと思ってね
+en: Thank you. So I thought I'd throw a tea party and invite all my regulars.
+ja: でも、招待状を書いて、配って、飲み物とお茶菓子をそろえて、飾りつけもして……
+en: But I have to write invitations, deliver them, get the drinks and sweets ready, decorate...
+ja: ひとりでやるには、ちょっと多すぎてね。……はぁ
+en: It's a bit much for one person. ...Sigh.
+ja: 「わたくしでよければ、お手伝いいたしますぞ」
+en: "If I may, I would be glad to help."
+ja: 「カードショップの帰りでもよろしければ」
+en: "If it can wait until after the card shop..."
+ja: カードショップの帰りでもよろしければ、お手伝いを……
+en: If it can wait until after the card shop, I could lend a hand...
+ja: …………はぁ
+en: .........Sigh.
+ja: ……いえ、今すぐお手伝いいたしましょう。紳士たるもの、困っている方を後回しにはできませんな
+en: ...No, I shall help you right now. A gentleman never keeps someone in need waiting.
+ja: 本当かい？　助かるよ、ららすけさん
+en: Really? That's a big help, Lalasuke.
+ja: じゃあ、準備することを書き出してみるね
+en: Okay, let me write down everything we need to do.
+ja: 準備リスト：招待状を書く／招待状を配る／飲み物をそろえる／お茶菓子をそろえる／飾りつけ
+en: To-do list: Write the invitations / Deliver them / Prepare the drinks / Prepare the sweets / Decorate
+ja: では、ひとつずつ片づけてまいりましょう
+en: Then let us take care of them one at a time.
+ja: まずは招待状。便せんと封筒と切手は、そこの引き出しに入ってるんだけど……
+en: First, the invitations. The paper, envelopes, and stamps are in that drawer, but...
+ja: さっき、ひっくり返しちゃってね。ごちゃごちゃなんだ
+en: I knocked it over earlier. It's a total mess.
+ja: ふむ。同じものどうしで組にしながら、片づけてまいりましょう
+en: Hmm. Let us tidy up by pairing like with like.
+ja: ……できました。招待状が4通でございます
+en: ...Done. Four invitations, ready to go.
+ja: ……できました。封ろうも押して、なかなかの出来ばえでございますな
+en: ...Done. Sealed with wax, too. Rather fine work, if I do say so myself.
+ja: わあ、きれいな招待状だね。これはもらった人、うれしいだろうなあ
+en: Wow, what beautiful invitations. Anyone would be happy to get one of these.
+ja: あて先は、カードショップのうさぎさん、たぬきくん、きつねくん。それから、常連のふくろうさん
+en: They're for Bunny and Tanuki and Fox at the card shop. And Mr. Owl, one of my regulars.
+ja: わたしは飲み物の準備を始めるから、届けるのをお願いしてもいいかな
+en: I'll start on the drinks, so could you deliver them for me?
+ja: 全部じゃなくても大丈夫。残った分は、あとでわたしが届けておくからね
+en: You don't have to do all of them. I'll take care of any that are left.
+ja: さて、どなたに届けましょうか
+en: Now then, to whom shall I deliver first?
+ja: うさぎさん（カードショップ）に届ける
+en: Deliver to Bunny (card shop)
+ja: たぬきくん（カードショップ）に届ける
+en: Deliver to Tanuki (card shop)
+ja: きつねくん（カードショップ）に届ける
+en: Deliver to Fox (card shop)
+ja: ふくろうさん（公園）に届ける
+en: Deliver to Mr. Owl (park)
+ja: 喫茶店にもどる
+en: Go back to the cafe
+ja: いらっしゃいませ、ららすけさん！
+en: Welcome, Lalasuke!
+ja: こんにちは。今日は、喫茶店からのお届けものでございます
+en: Good afternoon. Today I come bearing a delivery from the cafe.
+ja: わあ、ありがとうございます！　……あっ、ごめんなさい、いま手が離せなくて
+en: Oh, thank you! ...Ah, sorry, I can't stop right now.
+ja: 新しく入ったカードの仕分けが、ぜんぜん終わらないんです
+en: I'm sorting the new cards that came in, and it's taking forever.
+ja: では、わたくしもお手伝いいたしましょう。そのあとで、ゆっくりお渡しいたします
+en: Then allow me to help. I shall hand it to you properly once we are done.
+ja: 助かりましたー！　ららすけさん、仕分けの才能ありますね！
+en: That was such a help! Lalasuke, you have a real talent for sorting!
+ja: お茶会の招待状……！　マスターのお店、10周年なんですね
+en: An invitation to a tea party...! The Master's cafe is turning ten?
+ja: 行きます行きます！　お店のみんなにも自慢しちゃおうっと
+en: I'll be there! I'm going to brag to everyone at the shop.
+ja: あっ、くまさん！　こんにちはー
+en: Oh, Mr. Bear! Hiii!
+ja: わあ、なになに？　……あ、ちょっと待って！　いまおじいちゃんのカードを箱にしまってたら、ばらばらになっちゃって
+en: Ooh, what's that? ...Oh, wait! I was putting Grandpa's cards in a box and they got all mixed up.
+ja: ふむ、大事なコレクションですな。いっしょに並べ直しましょう
+en: Hmm, a treasured collection. Let us put it back in order together.
+ja: すごい、ぴったり元通り！　おじいちゃんにほめられちゃうよ
+en: Wow, exactly how it was! Grandpa's going to be so proud of me.
+ja: こんなに早く終わったなら、おじいちゃんの昼寝が終わる前に帰れるや
+en: We finished so fast, I can get home before Grandpa wakes up from his nap.
+ja: ねえくまさん、お茶会、おじいちゃんも連れていっていい？　昔、あの喫茶店によく行ってたんだって
+en: Hey Mr. Bear, can I bring Grandpa to the tea party? He says he used to go to that cafe all the time.
+ja: もちろんでございますとも。マスターも喜びましょう
+en: But of course. I am sure the Master will be delighted.
+ja: お茶会！？　ケーキとか出る？　出る？
+en: A tea party!? Will there be cake? Will there?
+ja: マスターのことですから、きっと
+en: Knowing the Master, I should think so.
+ja: やったー！
+en: Yaaay!
+ja: ……おや、ららすけさん。今日は対戦ですか？
+en: ...Oh, Lalasuke. Here for a match today?
+ja: いえ、今日は喫茶店からのお届けものでございます
+en: No, today I come bearing a delivery from the cafe.
+ja: ありがとうございます。……すみません、いまデッキを組み直していて、テーブルがこの通りで
+en: Thank you. ...Sorry, I'm rebuilding my deck, so the table's a bit of a mess.
+ja: ふむ。同じカードどうしをまとめれば、少しは見通しがよくなりましょう
+en: Hmm. If we group the matching cards together, things should become clearer.
+ja: ……なるほど。並べてみると、入れたいカードが見えてきました
+en: ...I see. Laid out like this, I can tell which cards I want to put in.
+ja: お茶会、ですか。……そういう場は、少し緊張しますね
+en: A tea party, hm? Gatherings like that make me a little nervous.
+ja: でも、マスターの10周年なら。カードの昔話でも、手みやげに持っていきますよ
+en: But for the Master's tenth anniversary... I'll bring some old card stories as a gift.
+ja: ……ほう。ららすけくんか。散歩かね
+en: ...Oh ho. Young Lalasuke. Out for a stroll?
+ja: ありがとう。……すまんが、少し待っておくれ。昔の手紙を読み返していたら、風で散らばってしまってね
+en: Thank you. ...Forgive me, but give me a moment. I was rereading some old letters, and the wind scattered them.
+ja: それは一大事。拾い集めて、そろえましょう
+en: Goodness, that is serious. Let us gather them up and put them in order.
+ja: 助かったよ。……手紙というのは、何度読んでもいいものだね
+en: You were a great help. ...Letters are a fine thing, no matter how many times you read them.
+ja: ……おや、この手紙。ポン吉からの、ずいぶん古いものだ
+en: ...Oh? This letter. It's from Ponkichi, and a very old one at that.
+ja: 思ったより早く片づいたことだし、帰りにあいつの家に寄って、お茶会に誘ってみるとしよう
+en: Since we finished sooner than I expected, I think I'll stop by that fellow's house on the way back and invite him.
+ja: お茶会か。あの店も、もう10年になるのだね
+en: A tea party, eh. So that cafe has been around for ten years now.
+ja: 喜んで、行かせてもらうとしよう
+en: I would be delighted to come.
+ja: おかえり、ららすけさん。届けてくれてありがとう
+en: Welcome back, Lalasuke. Thanks for delivering them.
+ja: 残りの招待状は、あとでわたしが届けておくね
+en: I'll deliver the rest of the invitations later.
+ja: 全員に届けてくれたんだね。大変だったでしょう、ありがとう
+en: You delivered every single one? That must have been a lot of work. Thank you.
+ja: 次は飲み物。お茶会だから、いろんな紅茶を用意したいんだけど
+en: Next, the drinks. It's a tea party, so I want to have all kinds of tea.
+ja: 棚の茶葉と、ミルクやレモンが、どれがどれだか……
+en: But the tea leaves on the shelf, the milk, the lemons... I can't tell what's what.
+ja: おまかせを。紅茶のことなら、紳士のたしなみでございます
+en: Leave it to me. Tea is a gentleman's specialty.
+ja: ありがとう。これでみんなに好きな飲み物を出せるよ
+en: Thank you. Now I can serve everyone their favorite drink.
+ja: 早い！　……あ、棚の奥から、とっておきの茶葉が出てきたよ。これもお茶会で開けようか
+en: That was fast! ...Oh, look, my special tea leaves were hiding at the back of the shelf. Let's open them at the party.
+ja: そうそう、ふくろうさんにはブラックコーヒー。角砂糖は3つね
+en: Oh, right, black coffee for Mr. Owl. With three sugar cubes.
+ja: ……それはもう、ブラックではないのでは
+en: ...Then it is hardly black coffee, is it.
+ja: ふふ、昔からそうなんだ
+en: Heh, he's always been like that.
+ja: 最後はお茶菓子。焼いておいたお菓子を、お皿に分けたいんだ
+en: Last up, the sweets. I baked some treats and want to arrange them on plates.
+ja: ……どれもおいしそうで、つまみ食いの誘惑が
+en: ...They all look so delicious. The temptation to sneak a bite...
+ja: ひとつだけならいいよ
+en: You can have just one.
+ja: ……紳士たるもの、本番まで我慢いたします
+en: ...A gentleman waits for the main event.
+ja: ありがとう。お茶菓子もばっちりだね
+en: Thank you. The sweets are all set, too.
+ja: こんなに早く！　……時間ができたから、10周年の大きなケーキも焼いちゃおうかな
+en: So quick! ...Since I have extra time, maybe I'll bake a big tenth-anniversary cake.
+ja: なんと、それは楽しみでございますな
+en: Goodness, I shall look forward to it.
+ja: 今日はここまで。お茶会は明日だよ。ららすけさん、本当にありがとう
+en: That's it for today. The party is tomorrow. Lalasuke, thank you so much.
+ja: 次の日。お茶会の始まる少し前。
+en: The next day. A little before the tea party.
+ja: おはよう、ららすけさん。最後の仕上げ、飾りつけをお願いできるかな
+en: Good morning, Lalasuke. Could you help with the finishing touch, the decorations?
+ja: もちろんでございます。さあ、最後の大仕事ですぞ
+en: Certainly. Now then, on to the final grand task.
+ja: ……うん、すてきなお店になった
+en: ...Yes, the place looks lovely.
+ja: 早かったね。……そうだ、残ったお花で、入り口にアーチを作ろうか
+en: That was quick. ...Oh, I know. Let's use the leftover flowers to make an arch at the entrance.
+ja: ……うん、10年でいちばんすてきなお店になった
+en: ...Yes, it's the loveliest the cafe has looked in ten years.
+ja: カラン、とドアのベルが鳴る。お客さんが、つぎつぎにやってきた。
+en: The door chimes with a soft clang. One by one, the guests arrive.
+ja: みんな、招待状に合わせるように、ちょっぴりおめかしをしている。
+en: Everyone has dressed up a little, as if to match the invitations.
+ja: マスター、10周年おめでとうございます！　招待状、マスターが届けてくれたんですよ
+en: Master, happy tenth anniversary! You delivered my invitation yourself, you know.
+ja: ららすけさん！　あのときの仕分け、あとで店長にすっごくほめられたんです
+en: Lalasuke! The manager praised me so much for that sorting job later!
+ja: お礼に、お店のみんなで選んだお花です！
+en: These are to say thank you. Everyone at the shop picked them out together!
+ja: ららすけさん、招待状ありがとうございました！　お店のみんなにも自慢しちゃいました
+en: Lalasuke, thank you for the invitation! I bragged about it to everyone at the shop.
+ja: マスター、おめでとう！　ケーキある？
+en: Master, congrats! Is there cake?
+ja: くまさん！　並べ直したカード、おじいちゃんに見せたら泣いて喜んでたよ
+en: Mr. Bear! When I showed Grandpa his cards all sorted, he cried, he was so happy.
+ja: おじいちゃん、今日は用事があって来られないんだって。くまさんによろしくって！
+en: Grandpa had something to do today, so he couldn't come. He said to say hi to you, Mr. Bear!
+ja: くまさん！　約束どおり、おじいちゃん連れてきたよ！
+en: Mr. Bear! I brought Grandpa, just like I promised!
+ja: やあ、ららすけさん。孫がコレクションを並べ直してもらったそうで。ありがとう
+en: Hello, Lalasuke. I hear you helped my grandson put my collection back in order. Thank you.
+ja: この店に来るのは何年ぶりかな。……マスター、相変わらずいい香りだ
+en: How many years has it been since I came here? ...Master, it smells as wonderful as ever.
+ja: くまさん！　招待状ありがとう！　ケーキあるって聞いて、お昼ごはん少なめにしてきたんだ
+en: Mr. Bear! Thanks for the invitation! I heard there'd be cake, so I ate a small lunch.
+ja: 10周年、おめでとうございます。……この店の紅茶には、何度も対戦の作戦を考えさせてもらいました
+en: Happy tenth anniversary. ...I've planned many a match strategy over this cafe's tea.
+ja: ららすけさん。あのとき並べ直したデッキで、昨日の大会、勝ちましたよ
+en: Lalasuke. With the deck we rebuilt that day, I won yesterday's tournament.
+ja: ……今日の紅茶は、わたしにおごらせてください
+en: ...Please, let me treat you to today's tea.
+ja: ららすけさん、招待状をありがとうございました。約束どおり、カードの昔話を持ってきましたよ
+en: Lalasuke, thank you for the invitation. As promised, I brought some old card stories.
+ja: 10年か。早いものだね、マスター
+en: Ten years, eh. Time flies, Master.
+ja: ららすけくん。あのとき拾ってくれた手紙の中に、ポン吉からの古い手紙もあってね
+en: Young Lalasuke. Among the letters you picked up for me was that old one from Ponkichi.
+ja: 今度会ったら、本人に読み聞かせてやろうと思うのだよ。……ほっほ
+en: Next time I see him, I think I'll read it aloud to him myself. ...Ho ho.
+ja: ららすけくん。約束どおり、こいつを引っぱってきたよ
+en: Young Lalasuke. As promised, I dragged this fellow along.
+ja: 引っぱってきた、とはなんだ。ちゃんと自分の足で来たわい
+en: "Dragged" me? I walked here on my own two feet, thank you very much.
+ja: ららすけくん。手紙を届けてくれたのは、これで2度目だね
+en: Young Lalasuke. This is the second time you've delivered a letter to me.
+ja: きみが届けてくれる手紙は、いい知らせばかりだ
+en: The letters you bring are always good news.
+ja: ……ポン吉。おまえ、この店に来るのは久しぶりだろう
+en: ...Ponkichi. It's been a long time since you came to this cafe, hasn't it.
+ja: ああ。昔はここで、おまえと夜まで対戦したものだ
+en: Aye. Back in the day, you and I used to play here until late at night.
+ja: そこの席だったな。おまえが角砂糖を3つ入れるわしを笑って
+en: It was that seat over there. You laughed at me for putting in three sugar cubes.
+ja: 今でも3つ入れとるのか。変わらんなあ
+en: You still take three? You haven't changed a bit.
+ja: ……で、だ。あの日の勝負の続きだが
+en: ...Now then. About finishing that match from long ago.
+ja: おう。デッキなら持ってきたぞ
+en: Aye. I brought my deck.
+ja: わしもだ
+en: As did I.
+ja: ふふ。お茶会のあとなら、奥のテーブルを空けておくよ
+en: Heh. After the party, I'll keep the back table free for you two.
+ja: ……えっ。『夜の森の王』と、そのライバルの勝負の続き……！？
+en: ...Wait. The "King of the Night Forest" and his rival, finishing their match...!?
+ja: け、見学してもいいですか！
+en: M-may I watch!?
+ja: （……10年分のお茶会に、何十年分の勝負の続き。なんとも、ぜいたくな一日ですな）
+en: (...Ten years of tea, and a match decades in the making. What a luxurious day this is.)
+ja: みなさん、今日はとっておきの紅茶を開けましたよ
+en: Everyone, today I've opened my very special tea.
+ja: それから……じゃーん。10周年のケーキです！
+en: And also... ta-da! A tenth-anniversary cake!
+ja: 入り口の花のアーチを、お客さんたちがうれしそうにくぐっていく。
+en: The guests pass happily under the flower arch at the entrance.
+ja: 最初に招待状を届けた相手が、とびきりのお祝いを持ってきてくれた。
+en: The first friend you delivered an invitation to brought a wonderful gift.
+ja: みんな、来てくれてありがとう。……それから、ららすけさん
+en: Thank you all for coming. ...And Lalasuke.
+ja: ひとりだったら、きっと今日は迎えられなかった。本当にありがとう
+en: On my own, I never could have made it to today. Thank you, truly.
+ja: いえいえ。紳士として、当然のことをしたまででございます
+en: Not at all. I merely did what any gentleman would.
+ja: ……それに、わたくしもこの店の紅茶がないと困りますからな
+en: ...Besides, I would be quite lost without this cafe's tea.
+ja: それでは、10周年と……ららすけさんに
+en: Well then, to ten years... and to Lalasuke.
+ja: みなさまに。……乾杯！
+en: To all of you. ...Cheers!
+ja: あ、ららすけさん。この前のお茶会、本当にありがとう
+en: Oh, Lalasuke. Thank you so much for the tea party the other day.
+ja: ……ねえ。腕に自信があるなら、ひとつ挑戦してみない？
+en: ...Hey. If you're confident in your skills, want to try a little challenge?
+ja: 挑戦、でございますか
+en: A challenge, you say?
+ja: 特製ブレンドの茶葉の缶を、棚いっぱいに並べてみたんだ。……そうしたら、どういうわけか、くまの顔の形になっちゃって
+en: I lined up the tins of my special blend all across the shelf. ...And somehow, they ended up in the shape of a bear's face.
+ja: ……どう見ても、わたくしの顔でございますな
+en: ...That is unmistakably my face.
+ja: ふふ。ぜんぶそろえられたら、特製ブレンドをいれてあげるよ。今日のは、いつもよりむずかしいからね
+en: Heh. If you can match them all, I'll brew you my special blend. Today's is harder than usual, though.
+ja: すごい！　ぜんぶそろったね。はい、特製ブレンド
+en: Amazing! You matched them all. Here you go, my special blend.
+ja: ……これは。ひと口ごとに、この店の10年が香るようでございますな
+en: ...My word. Every sip tastes of this cafe's ten years.
+ja: 大げさだなあ。……でも、うれしいよ。またいつでも挑戦しに来てね
+en: You're exaggerating. ...But I'm happy to hear it. Come back for a challenge anytime.
